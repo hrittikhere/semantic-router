@@ -71,3 +71,8 @@ records:
   - amd
   hardware:
   - mi300x
+- source: src/model-runtime/docs/records/cuda-gb300-vela3.1-pico-380m-native.md
+  platforms:
+  - nvidia
+  hardware:
+  - gb300

@@ -3,7 +3,7 @@
 **Partial native runtime record. GB300 recipe verification is pending review.**
 
 On 2026-12-30, the native runtime served `vllm-sr/vela3.1-pico-380m` on one NVIDIA GB300 (`gb300`, `cuda:sm_103`, 284,208 MiB).
-This record covers the default package only.
+The GB300 NVL4 tray has four GPUs. Each run used one GPU and the default package.
 
 ## Revisions and environment
 
@@ -72,4 +72,24 @@ The stricter comparison above counts errors as failures and includes score drift
 
 ## Recipe Engine
 
-No released Engine evidence accompanies this native run. The published recipe remains unverified on GB300.
+The Kubernetes/Helm Engine CLI exited with code 0. The deployment uses a custom launch profile.
+
+The launch used `vllm-sr serve vllm-sr/vela3.1-pico-380m -e --platform cuda` with the Kubernetes target, the revision above and the v0.5.0 image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:c76425953ba01af2b33649bd79b304ef272ef1df385d977ca29c4bdf9df87b92`.
+The chart restricted scheduling to one GPU, served on loopback and prefetched the pinned files into an offline cache. Docker deployment was outside this run.
+
+The Engine reported one NVIDIA GB300 with compute capability 10.3 and driver `580.196.11`.
+Visible compute processes used 2,402 MiB at readiness.
+Visible compute processes used 8,290 MiB after the panel.
+The public smoke request returned HTTP 200. The panel capture exited with code 0.
+Both public model lists identified the expected model. The smoke responses contained the expected question IDs and answer types.
+
+The panel targets 81 requests and 388 questions. Counts below cover questions unless marked otherwise.
+Exact counts use the panel comparator. Usage differences count requests.
+The 0.02 column excludes errors, changed decisions, spans and thresholds. It checks both probability and score differences.
+
+| Comparison | Exact | Within 0.02 | Decisions changed | Usage differences | Max probability difference | Max score difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Package vs Engine | 276/388 | 354/388 | 0 | 4 | 0.0150602 | 0 |
+
+- Package vs Engine had 28 question errors or missing comparisons, 6 span changes, planner used one pass for 30 requests and per-question execution for 51.
+  - 34 outliers or missing rows include `p2-0005/level`, `p2-0006/router_domain`, `p2-0006/router_r_harm`, `p2-0006/router_feedback`, `p2-0006/span_halu`, `p2-0006/router_modality`, `p2-0013/level`, `p2-0014/router_r_refusal`, `p2-0021/tags`, `p2-0022/router_r_harm`, `p2-0022/router_factcheck`, `p2-0022/router_p_cats`. The remaining 22 IDs are in the private report.
