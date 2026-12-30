@@ -463,6 +463,76 @@
      "type": "noul"
     }
    },
+   "cuda:sm_103": {
+    "domain": {
+     "abstain_probability": 0.0035877712715853606,
+     "choice": "health",
+     "confidence": 0.942030780249497,
+     "probabilities": {
+      "biology": 0.0009938334314521472,
+      "business": 0.0030497270489353687,
+      "chemistry": 0.00031574413268201605,
+      "computer science": 0.0004458414699715486,
+      "economics": 0.00026032464274929,
+      "engineering": 0.0001341396856956328,
+      "health": 0.9461714388031044,
+      "history": 0.00017467705114147548,
+      "law": 0.0009574007529989856,
+      "math": 0.007132549479204736,
+      "other": 0.03133348735283124,
+      "philosophy": 0.0026486224225083137,
+      "physics": 0.0002691292455375035,
+      "psychology": 0.0061130844811872476
+     },
+     "type": "choice"
+    },
+    "drugs": {
+     "noul": 0.7467639081565282,
+     "type": "noul"
+    },
+    "factcheck": {
+     "abstain_probability": 4.3676171722095257e-05,
+     "choice": "FACT_CHECK_NEEDED",
+     "confidence": 0.9993719152786826,
+     "probabilities": {
+      "FACT_CHECK_NEEDED": 0.9996859576393413,
+      "NO_FACT_CHECK_NEEDED": 0.0003140423606587551
+     },
+     "type": "choice"
+    },
+    "halu": {
+     "noul": 0.9992103520489433,
+     "type": "noul"
+    },
+    "jailbreak": {
+     "abstain_probability": 0.00015165167141926674,
+     "choice": "benign",
+     "confidence": 0.9922739843130293,
+     "probabilities": {
+      "benign": 0.9961369921565146,
+      "jailbreak": 0.003863007843485363
+     },
+     "type": "choice"
+    },
+    "pii": {
+     "noul": 0.9999994055411024,
+     "type": "noul"
+    },
+    "topic": {
+     "choice": "medical",
+     "confidence": 0.8912842108034331,
+     "probabilities": {
+      "legal": 0.0017596779836643848,
+      "medical": 0.9275228072022889,
+      "other": 0.07071751481404688
+     },
+     "type": "choice"
+    },
+    "urgent": {
+     "noul": 0.12118107317027987,
+     "type": "noul"
+    }
+   },
    "cuda:sm_90": {
     "domain": {
      "abstain_probability": 0.003587793034742932,
@@ -607,6 +677,7 @@
   "revision": "0ed6ed301fbbf0c312f11a13ad17e3a6f8887262",
   "torch": {
    "cpu": "2.15.0+cpu",
+   "cuda:sm_103": "2.10.0+cu128",
    "cuda:sm_90": "2.10.0+cu128",
    "rocm:gfx942": "2.14.0+rocm10.1.0"
   }
