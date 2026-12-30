@@ -1156,6 +1156,52 @@
      "type": "noul"
     }
    },
+   "cuda:sm_103": {
+    "difficulty": {
+     "confidence": 0.5348191233170134,
+     "legend": {
+      "0": "Trivial",
+      "1": "Moderate",
+      "2": "Hard"
+     },
+     "probabilities": {
+      "0": 0.7167220920604828,
+      "1": 0.25643523142371005,
+      "2": 0.026842676515807178
+     },
+     "score": 0.3101205844553244,
+     "type": "score"
+    },
+    "domain": {
+     "choice": "code",
+     "confidence": 0.9819559733101055,
+     "probabilities": {
+      "code": 0.9879706488734038,
+      "math": 0.0005688876255249828,
+      "other": 0.01146046350107117
+     },
+     "type": "choice"
+    },
+    "image_colour": {
+     "choice": "green",
+     "confidence": 0.556378862943982,
+     "probabilities": {
+      "blue": 0.014589628557982242,
+      "green": 0.6672841472079865,
+      "other": 0.2505306066142356,
+      "red": 0.06759561761979578
+     },
+     "type": "choice"
+    },
+    "image_photo": {
+     "noul": 0.021836369058523836,
+     "type": "noul"
+    },
+    "reasoning": {
+     "noul": 0.04603641514507245,
+     "type": "noul"
+    }
+   },
    "rocm": {
     "difficulty": {
      "confidence": 0.3760726907836498,
@@ -1214,7 +1260,8 @@
    "cpu:x86_64:avx2:bf16_emulated@bfloat16": "2.14.1+cpu",
    "cpu:x86_64:avx512:bf16_native:amd:zentorch@bfloat16": "2.14.1+cpu",
    "cpu:x86_64:avx512:bf16_native:amd@bfloat16": "2.14.1+cpu",
-   "cpu@bfloat16": "2.14.1+cpu"
+   "cpu@bfloat16": "2.14.1+cpu",
+   "cuda:sm_103": "2.10.0+cu128"
   }
  },
  "vllm-sr/d3-mini": {
