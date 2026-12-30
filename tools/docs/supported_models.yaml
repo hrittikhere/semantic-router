@@ -92,7 +92,7 @@ models:
       input costs little more than asking one. It also locates things in
       images and videos.
     api_question_types: [box, track]
-    records: [state-once.md]
+    records: [state-once.md, cuda-gb300-d3-turbo-native.md]
   vllm-sr/d3-ultra:
     page: d3-ultra
     summary: >-
