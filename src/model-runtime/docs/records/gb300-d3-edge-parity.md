@@ -12,13 +12,16 @@ four-GPU compute tray (GB300 NVL4). It was compared with the package's own
 - The remaining case, `marker-text`, differs by design of the runtime, not by
   hardware (see [Differences](#differences-from-the-package-server)).
 - All five golden questions matched the L4 answers within the runtime's GPU
-  tolerance of 0.02. The largest difference was 0.0083.
+  tolerance of 0.02. The largest difference was 0.0082.
 - A second start from an empty state directory reproduced the first exactly:
   19 of 19 requests, difference 0.0.
 
 The strict comparator of `tools/decision3_parity.py`, which also requires equal
 `confidence` and token usage, passes **2 of 19** requests. The two rules behind
 that are described below; neither depends on the GPU.
+
+Every answer from the reference and the Engine, the differences per case and the
+pinned versions are in [`gb300-d3-edge-parity.json`](gb300-d3-edge-parity.json).
 
 ## Environment
 
@@ -70,8 +73,9 @@ reference), because this revision has only an L4-specific CUDA reference.
 pinned revision ran on the same GPU and the image's own PyTorch, Triton and FLA,
 with Transformers 5.17.0 and torchvision 0.25.0+cu128 added. Its answers were
 frozen before the recorded Engine runs. SHA-256 of the reference file:
-`b78821d3dcca6ed99acdab1b92f830e5e02208e578ada8cfa5cabe8476c6a5e0`. A second
-server with its own empty Triton cache gave the same answers, 19 of 19.
+`b78821d3dcca6ed99acdab1b92f830e5e02208e578ada8cfa5cabe8476c6a5e0`, which can be
+recomputed from the `reference` rows of the JSON file. A second server with its
+own empty Triton cache gave the same answers, 19 of 19.
 
 One change was needed, to the reference process only. Its image path computes an
 integer `prod` that PyTorch compiles at run time, and the NVRTC 12.8 in the image

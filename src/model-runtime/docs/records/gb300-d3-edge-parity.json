@@ -1,0 +1,2128 @@
+{
+  "date": "2026-12-30",
+  "hardware": "NVIDIA GB300 sm_103 284208 MiB, one GPU of a four-GPU tray",
+  "driver": "580.196.11",
+  "host": "Linux aarch64",
+  "router": {
+    "version": "v0.5.0",
+    "source": "c7973f0a23e0bab9ba5ffef0c42abe9035ce89eb",
+    "cli": "vllm-sr 0.5.0",
+    "image": "ghcr.io/vllm-project/semantic-router/vllm-sr-cuda",
+    "index": "sha256:c76425953ba01af2b33649bd79b304ef272ef1df385d977ca29c4bdf9df87b92",
+    "linux_arm64": "sha256:285e0ef7fd88dd3cb2f3d5fb78658fe721df5d176f9d741b11e1b221ad816318"
+  },
+  "stack": {
+    "python": "3.12.16",
+    "vllm_srun": "0.2.0",
+    "torch": "2.10.0+cu128",
+    "triton": "3.6.0",
+    "fla": "0.5.2"
+  },
+  "package": {
+    "repo": "vllm-sr/d3-edge",
+    "revision": "18d61df78684675463af9ae732872478845c5a79",
+    "model_sha256": "6e00d04abbdbdf6d35c9e12065769d9edaacc3bfe9404583891797718d239dc8",
+    "manifest_sha256": "2eb3066c44c11555eef253c7f4f3c749e4e6f88863b2dcd1268b276c7b89611c",
+    "parameters": 594582720,
+    "dtype": "bf16/fp32-readout"
+  },
+  "worker": {
+    "status": "ready",
+    "device": "cuda:0",
+    "numerics": "approximate",
+    "golden": {
+      "status": "unverified",
+      "checked": 0,
+      "matched": 0,
+      "reference": null
+    },
+    "gpu_memory_mib": 4702
+  },
+  "command": "vllm-sr serve vllm-sr/d3-edge -e --platform cuda --device-ids 0 -dp 1 --revision 18d61df78684675463af9ae732872478845c5a79 --config engine.yaml --image $IMAGE --image-pull-policy never --gateway standalone --minimal --startup-timeout 900",
+  "reference_server": {
+    "engine": "d3_server.py from the package revision, same GPU, --verify full --no-warmup",
+    "d3_server_sha256": "f9b8f2481461a074f469b4f58da3b0d7004824096528366d5b1f23187dd6e692",
+    "added_to_image": {
+      "transformers": "5.17.0",
+      "torchvision": "0.25.0+cu128",
+      "nvrtc_preloaded": "12.9.86"
+    },
+    "file_sha256": "b78821d3dcca6ed99acdab1b92f830e5e02208e578ada8cfa5cabe8476c6a5e0",
+    "file_sha256_is_of": "json.dumps({\"reference\": reference}, indent=2, allow_nan=False) + \"\\n\", with `reference` below",
+    "second_server_identical": true
+  },
+  "panel": "tools/decision3_parity.py panel(), each body with model set to vllm-sr/d3-edge; two calls per case",
+  "summary": {
+    "tolerance": 0.02,
+    "reference_against_engine": {
+      "requests": 19,
+      "questions": 68,
+      "matched": 65,
+      "matched_outside_marker_text": [
+        65,
+        65
+      ],
+      "max_value_delta": 0.36670241911208823,
+      "max_value_delta_outside_marker_text": 4.0708569848391107e-10,
+      "exact_requests_confidence_aside": 16,
+      "strict_comparator_passed": 2,
+      "cases": [
+        {
+          "id": "code",
+          "questions": 3,
+          "matched": 3,
+          "max_value_delta": 0.0,
+          "max_confidence_delta": 0.13261806559862166,
+          "input_tokens": [
+            314,
+            314
+          ]
+        },
+        {
+          "id": "math",
+          "questions": 3,
+          "matched": 3,
+          "max_value_delta": 0.0,
+          "max_confidence_delta": 0.11365003631509518,
+          "input_tokens": [
+            317,
+            317
+          ]
+        },
+        {
+          "id": "greeting",
+          "questions": 3,
+          "matched": 3,
+          "max_value_delta": 0.0,
+          "max_confidence_delta": 0.04965517751084392,
+          "input_tokens": [
+            287,
+            287
+          ]
+        },
+        {
+          "id": "unicode",
+          "questions": 3,
+          "matched": 3,
+          "max_value_delta": 0.0,
+          "max_confidence_delta": 0.14513488641650862,
+          "input_tokens": [
+            332,
+            332
+          ]
+        },
+        {
+          "id": "json",
+          "questions": 3,
+          "matched": 3,
+          "max_value_delta": 0.0,
+          "max_confidence_delta": 0.12789065811885392,
+          "input_tokens": [
+            341,
+            341
+          ]
+        },
+        {
+          "id": "marker-text",
+          "questions": 3,
+          "matched": 0,
+          "max_value_delta": 0.36670241911208823,
+          "max_confidence_delta": 0.24378577745832786,
+          "input_tokens": [
+            323,
+            341
+          ]
+        },
+        {
+          "id": "long-text",
+          "questions": 3,
+          "matched": 3,
+          "max_value_delta": 0.0,
+          "max_confidence_delta": 0.15679815741159586,
+          "input_tokens": [
+            2207,
+            2207
+          ]
+        },
+        {
+          "id": "questions-1",
+          "questions": 1,
+          "matched": 1,
+          "max_value_delta": 0.0,
+          "max_confidence_delta": 0.0,
+          "input_tokens": [
+            97,
+            97
+          ]
+        },
+        {
+          "id": "questions-8",
+          "questions": 8,
+          "matched": 8,
+          "max_value_delta": 0.0,
+          "max_confidence_delta": 0.0,
+          "input_tokens": [
+            776,
+            776
+          ]
+        },
+        {
+          "id": "questions-9",
+          "questions": 9,
+          "matched": 9,
+          "max_value_delta": 4.0708569848391107e-10,
+          "max_confidence_delta": 0.0,
+          "input_tokens": [
+            873,
+            873
+          ]
+        },
+        {
+          "id": "questions-12",
+          "questions": 12,
+          "matched": 12,
+          "max_value_delta": 4.0708569848391107e-10,
+          "max_confidence_delta": 0.0,
+          "input_tokens": [
+            1164,
+            1164
+          ]
+        },
+        {
+          "id": "image-png",
+          "questions": 2,
+          "matched": 2,
+          "max_value_delta": 0.0,
+          "max_confidence_delta": 0.004692829765471251,
+          "input_tokens": [
+            341,
+            341
+          ]
+        },
+        {
+          "id": "image-jpeg",
+          "questions": 2,
+          "matched": 2,
+          "max_value_delta": 0.0,
+          "max_confidence_delta": 0.00559617804745649,
+          "input_tokens": [
+            341,
+            341
+          ]
+        },
+        {
+          "id": "image-webp",
+          "questions": 2,
+          "matched": 2,
+          "max_value_delta": 0.0,
+          "max_confidence_delta": 0.005459103278256827,
+          "input_tokens": [
+            341,
+            341
+          ]
+        },
+        {
+          "id": "multiple-images",
+          "questions": 3,
+          "matched": 3,
+          "max_value_delta": 0.0,
+          "max_confidence_delta": 0.1917837938392476,
+          "input_tokens": [
+            728,
+            728
+          ]
+        },
+        {
+          "id": "wide-image",
+          "questions": 2,
+          "matched": 2,
+          "max_value_delta": 0.0,
+          "max_confidence_delta": 0.030646813026977804,
+          "input_tokens": [
+            369,
+            369
+          ]
+        },
+        {
+          "id": "video",
+          "questions": 2,
+          "matched": 2,
+          "max_value_delta": 0.0,
+          "max_confidence_delta": 0.2874339506011311,
+          "input_tokens": [
+            263,
+            263
+          ]
+        },
+        {
+          "id": "two-videos",
+          "questions": 2,
+          "matched": 2,
+          "max_value_delta": 0.0,
+          "max_confidence_delta": 0.2839469989017709,
+          "input_tokens": [
+            323,
+            323
+          ]
+        },
+        {
+          "id": "image-and-video",
+          "questions": 2,
+          "matched": 2,
+          "max_value_delta": 0.0,
+          "max_confidence_delta": 0.2436512217954966,
+          "input_tokens": [
+            407,
+            407
+          ]
+        }
+      ]
+    },
+    "restart_from_empty_state": {
+      "identical_requests": 19,
+      "requests": 19
+    },
+    "assets_on_5_0_listener": {
+      "identical_requests": 19,
+      "requests": 19
+    },
+    "golden_l4": {
+      "reference": "cuda:sm_89",
+      "passes": [
+        {
+          "checked": 5,
+          "matched": 5,
+          "max_delta": {
+            "difficulty": 0.0022596539966331514,
+            "domain": 0.0008584257480031138,
+            "image_colour": 0.008226219950273506,
+            "image_photo": 0.0030806479709338808,
+            "reasoning": 0.0003067955763822461
+          }
+        },
+        {
+          "checked": 5,
+          "matched": 5,
+          "max_delta": {
+            "difficulty": 0.0022596539966331514,
+            "domain": 0.0008584257480031138,
+            "image_colour": 0.008226219950273506,
+            "image_photo": 0.0030806479709338808,
+            "reasoning": 0.0003067955763822461
+          }
+        }
+      ]
+    },
+    "diagnostic_typed_tokens_as_text_against_engine": {
+      "requests": 19,
+      "questions": 68,
+      "matched": 68,
+      "matched_outside_marker_text": [
+        65,
+        65
+      ],
+      "max_value_delta": 4.0708569848391107e-10,
+      "max_value_delta_outside_marker_text": 4.0708569848391107e-10,
+      "exact_requests_confidence_aside": 17,
+      "strict_comparator_passed": 2
+    }
+  },
+  "notes": [
+    "`engine` holds the first run; the restart gave the same responses.",
+    "cold_ms and warm_ms are the tool's client-side times on a shared host, not a benchmark."
+  ],
+  "reference": [
+    {
+      "id": "code",
+      "question_ids": [
+        "domain",
+        "reasoning",
+        "difficulty"
+      ],
+      "body_sha256": "ac3421c09bcd42fbac83aa2f8af90a9c2e7ea268cd002e9f6a6c020af43797c0",
+      "cold_ms": 27053.251955017913,
+      "warm_ms": 39.26738500013016,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "domain": {
+            "type": "choice",
+            "choice": "code",
+            "probabilities": {
+              "code": 0.9233917616554488,
+              "math": 0.0002245084183761611,
+              "other": 0.07638372992617504
+            },
+            "confidence": 0.7524695768845515
+          },
+          "reasoning": {
+            "type": "noul",
+            "noul": 0.024832483137281442
+          },
+          "difficulty": {
+            "type": "score",
+            "score": 0.07625024314271331,
+            "probabilities": {
+              "0": 0.9458826201891203,
+              "1": 0.0395350047192257,
+              "2": 0.007031886851474432,
+              "3": 0.007550488240179584
+            },
+            "confidence": 0.818149463896179,
+            "legend": {
+              "0": "Trivial",
+              "1": "Moderate",
+              "2": "Hard",
+              "3": "Expert"
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 314,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "math",
+      "question_ids": [
+        "domain",
+        "reasoning",
+        "difficulty"
+      ],
+      "body_sha256": "3eff74e092be9a2fa273f238b384c11cb31fa819e8fbaf8e3675b992c4380477",
+      "cold_ms": 34.854678000556305,
+      "warm_ms": 30.83173302002251,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "domain": {
+            "type": "choice",
+            "choice": "math",
+            "probabilities": {
+              "code": 0.001747105432395417,
+              "math": 0.9491214998595061,
+              "other": 0.0491313947080985
+            },
+            "confidence": 0.810032213474164
+          },
+          "reasoning": {
+            "type": "noul",
+            "noul": 0.47845667600631714
+          },
+          "difficulty": {
+            "type": "score",
+            "score": 0.7744216113937862,
+            "probabilities": {
+              "0": 0.5373632632114448,
+              "1": 0.2477377949796793,
+              "2": 0.11801300901252085,
+              "3": 0.09688593279635506
+            },
+            "confidence": 0.16483983115523904,
+            "legend": {
+              "0": "Trivial",
+              "1": "Moderate",
+              "2": "Hard",
+              "3": "Expert"
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 317,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "greeting",
+      "question_ids": [
+        "domain",
+        "reasoning",
+        "difficulty"
+      ],
+      "body_sha256": "f5b1a36def92e455a328529718a22953e796c8c4c8f06380f2fb47c25f010886",
+      "cold_ms": 46.93199001485482,
+      "warm_ms": 33.20605598855764,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "domain": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "code": 0.005221362082310393,
+              "math": 0.0009822860611310889,
+              "other": 0.9937963518565586
+            },
+            "confidence": 0.9632030737242783
+          },
+          "reasoning": {
+            "type": "noul",
+            "noul": 0.017579230039731508
+          },
+          "difficulty": {
+            "type": "score",
+            "score": 0.02507030850856508,
+            "probabilities": {
+              "0": 0.9822709205629262,
+              "1": 0.012134296186307503,
+              "2": 0.00384833743004119,
+              "3": 0.0017464458207250653
+            },
+            "confidence": 0.925274513980591,
+            "legend": {
+              "0": "Trivial",
+              "1": "Moderate",
+              "2": "Hard",
+              "3": "Expert"
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 287,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "unicode",
+      "question_ids": [
+        "domain",
+        "reasoning",
+        "difficulty"
+      ],
+      "body_sha256": "a679fd0d2d794db662bbbde896f2a93278a1a63da4f3b0a6506b810beff810df",
+      "cold_ms": 40.69248400628567,
+      "warm_ms": 31.31941700121388,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "domain": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "code": 0.334037232498252,
+              "math": 0.002100741416375922,
+              "other": 0.663862026085372
+            },
+            "confidence": 0.40725546048250927
+          },
+          "reasoning": {
+            "type": "noul",
+            "noul": 0.038239910628796954
+          },
+          "difficulty": {
+            "type": "score",
+            "score": 0.1733272354305472,
+            "probabilities": {
+              "0": 0.8947183389806933,
+              "1": 0.05293593869057366,
+              "2": 0.03664587024622556,
+              "3": 0.015699852082507477
+            },
+            "confidence": 0.6815378781529442,
+            "legend": {
+              "0": "Trivial",
+              "1": "Moderate",
+              "2": "Hard",
+              "3": "Expert"
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 332,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "json",
+      "question_ids": [
+        "domain",
+        "reasoning",
+        "difficulty"
+      ],
+      "body_sha256": "e91fa46be548fb8600ddc2f324c24a6918e3c0982cec4fa6eb01332d6a3a43be",
+      "cold_ms": 33.56369101675227,
+      "warm_ms": 32.78042099555023,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "domain": {
+            "type": "choice",
+            "choice": "code",
+            "probabilities": {
+              "code": 0.928241342256466,
+              "math": 7.506695451014138e-05,
+              "other": 0.0716835907890238
+            },
+            "confidence": 0.764471355265845
+          },
+          "reasoning": {
+            "type": "noul",
+            "noul": 0.030031840017623306
+          },
+          "difficulty": {
+            "type": "score",
+            "score": 0.07195527731904207,
+            "probabilities": {
+              "0": 0.95979976670194,
+              "1": 0.015620996208119907,
+              "2": 0.017403430158898135,
+              "3": 0.007175806931041962
+            },
+            "confidence": 0.8483142311757124,
+            "legend": {
+              "0": "Trivial",
+              "1": "Moderate",
+              "2": "Hard",
+              "3": "Expert"
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 341,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "marker-text",
+      "question_ids": [
+        "domain",
+        "reasoning",
+        "difficulty"
+      ],
+      "body_sha256": "1488ea0796252bd9342d96b52a223d6157f8748f2e6368ae71b0a6ff59d8d936",
+      "cold_ms": 33.71937299380079,
+      "warm_ms": 31.323897012043744,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "domain": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "code": 0.11054932542288289,
+              "math": 0.005216884528803243,
+              "other": 0.8842337900483139
+            },
+            "confidence": 0.6544077669104027
+          },
+          "reasoning": {
+            "type": "noul",
+            "noul": 0.16678815085958534
+          },
+          "difficulty": {
+            "type": "score",
+            "score": 0.7212669125104925,
+            "probabilities": {
+              "0": 0.6235348535810794,
+              "1": 0.10808270344076526,
+              "2": 0.19196311986473857,
+              "3": 0.0764193231134167
+            },
+            "confidence": 0.24378577745832786,
+            "legend": {
+              "0": "Trivial",
+              "1": "Moderate",
+              "2": "Hard",
+              "3": "Expert"
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 323,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "long-text",
+      "question_ids": [
+        "domain",
+        "reasoning",
+        "difficulty"
+      ],
+      "body_sha256": "b4d2ac70e2c8d04dd6c2bd0b4748b47f51b6d20d73d3486e970599a714d14af8",
+      "cold_ms": 46.35307297576219,
+      "warm_ms": 33.44577000825666,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "domain": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "code": 0.26573372431671427,
+              "math": 0.008094707669768081,
+              "other": 0.7261715680135177
+            },
+            "confidence": 0.43245919460868065
+          },
+          "reasoning": {
+            "type": "noul",
+            "noul": 0.18422813321519693
+          },
+          "difficulty": {
+            "type": "score",
+            "score": 1.2855075597763062,
+            "probabilities": {
+              "0": 0.3461836576461792,
+              "1": 0.141140878200531,
+              "2": 0.39365971088409424,
+              "3": 0.11901575326919556
+            },
+            "confidence": 0.08828772775495397,
+            "legend": {
+              "0": "Trivial",
+              "1": "Moderate",
+              "2": "Hard",
+              "3": "Expert"
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 2207,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "questions-1",
+      "question_ids": [
+        "q0"
+      ],
+      "body_sha256": "575ca0e6a7d829af877d6de80d2e4c34aac21c4fa01edc37f9281f28a7f53c1a",
+      "cold_ms": 723.5923219996039,
+      "warm_ms": 36.17068799212575,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "q0": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          }
+        },
+        "usage": {
+          "input_tokens": 97,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "questions-8",
+      "question_ids": [
+        "q0",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ],
+      "body_sha256": "15e227d58dc23d93e0f7df90cd82eb2972f795bcdddb9b16d880b27734e86eb0",
+      "cold_ms": 720.3352720243856,
+      "warm_ms": 38.092944014351815,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "q0": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q1": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q2": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q3": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q4": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q5": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q6": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q7": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          }
+        },
+        "usage": {
+          "input_tokens": 776,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "questions-9",
+      "question_ids": [
+        "q0",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8"
+      ],
+      "body_sha256": "687d7c8e3db302cf6d0616328d21adfca3c4a14513448f9edacf36c5cf05c5cc",
+      "cold_ms": 66.85064500197768,
+      "warm_ms": 62.620914017315954,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "q0": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q1": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q2": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q3": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q4": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q5": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q6": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q7": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q8": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          }
+        },
+        "usage": {
+          "input_tokens": 873,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "questions-12",
+      "question_ids": [
+        "q0",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8",
+        "q9",
+        "q10",
+        "q11"
+      ],
+      "body_sha256": "a3251970ced1e9475bf4b818bf82b2cd0b9ec9788a653e5e313e630b4cbb05cc",
+      "cold_ms": 721.9969169818796,
+      "warm_ms": 62.37403198610991,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "q0": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q1": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q2": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q3": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q4": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q5": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q6": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q7": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q8": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q9": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q10": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q11": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          }
+        },
+        "usage": {
+          "input_tokens": 1164,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "image-png",
+      "question_ids": [
+        "color",
+        "square"
+      ],
+      "body_sha256": "67b28bbad1d82f73e15097ba018d49dc767864bd53f4b76ea264619dda39a3a5",
+      "cold_ms": 2451.971010013949,
+      "warm_ms": 64.92058100411668,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "color": {
+            "type": "choice",
+            "choice": "red",
+            "probabilities": {
+              "red": 0.9992851244725182,
+              "blue": 0.0004953383866649305,
+              "green": 0.0002195371408169513
+            },
+            "confidence": 0.9942348569433058
+          },
+          "square": {
+            "type": "noul",
+            "noul": 0.988557807265762
+          }
+        },
+        "usage": {
+          "input_tokens": 341,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "image-jpeg",
+      "question_ids": [
+        "color",
+        "square"
+      ],
+      "body_sha256": "93383e311f58344fe6e164c7b17aea091a87c35efe100a88ecce5d6e21dedd2f",
+      "cold_ms": 60.72573200799525,
+      "warm_ms": 59.02168600005098,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "color": {
+            "type": "choice",
+            "choice": "red",
+            "probabilities": {
+              "red": 0.999117496906302,
+              "blue": 0.0006451700870873265,
+              "green": 0.00023733300661064646
+            },
+            "confidence": 0.9930800673119964
+          },
+          "square": {
+            "type": "noul",
+            "noul": 0.992222904698468
+          }
+        },
+        "usage": {
+          "input_tokens": 341,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "image-webp",
+      "question_ids": [
+        "color",
+        "square"
+      ],
+      "body_sha256": "a9d02ec3df7fd3eacb20282455595900a4c548555747223ae4f69fd8aee3d1f9",
+      "cold_ms": 88.31862302031368,
+      "warm_ms": 58.74216399388388,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "color": {
+            "type": "choice",
+            "choice": "red",
+            "probabilities": {
+              "red": 0.999142227441789,
+              "blue": 0.00062976505908078,
+              "green": 0.0002280074991301541
+            },
+            "confidence": 0.9932542378844266
+          },
+          "square": {
+            "type": "noul",
+            "noul": 0.98488079217418
+          }
+        },
+        "usage": {
+          "input_tokens": 341,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "multiple-images",
+      "question_ids": [
+        "domain",
+        "reasoning",
+        "difficulty"
+      ],
+      "body_sha256": "db51d6bfd122d6f30b6ede6326355a9ef1f00e41159af1513cb62d1782b10a78",
+      "cold_ms": 92.13369298959151,
+      "warm_ms": 71.6757710033562,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "domain": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "code": 0.027472448594102652,
+              "math": 0.0016307296993456422,
+              "other": 0.9708968217065517
+            },
+            "confidence": 0.8744831023249693
+          },
+          "reasoning": {
+            "type": "noul",
+            "noul": 0.07398684212585029
+          },
+          "difficulty": {
+            "type": "score",
+            "score": 0.4361723175944265,
+            "probabilities": {
+              "0": 0.6750633734224082,
+              "1": 0.23856448573252867,
+              "2": 0.06150859067329174,
+              "3": 0.024863550171771446
+            },
+            "confidence": 0.37204388856632586,
+            "legend": {
+              "0": "Trivial",
+              "1": "Moderate",
+              "2": "Hard",
+              "3": "Expert"
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 728,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "wide-image",
+      "question_ids": [
+        "color",
+        "square"
+      ],
+      "body_sha256": "31380ffee9a52726332d1b0d42e24fac33d25df7d5ef0dadf77a009f8c713cd2",
+      "cold_ms": 70.68616198375821,
+      "warm_ms": 54.092623002361506,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "color": {
+            "type": "choice",
+            "choice": "green",
+            "probabilities": {
+              "red": 0.0016785069125278892,
+              "blue": 0.005221286071219097,
+              "green": 0.993100207016253
+            },
+            "confidence": 0.9590034974974015
+          },
+          "square": {
+            "type": "noul",
+            "noul": 0.9849632749320296
+          }
+        },
+        "usage": {
+          "input_tokens": 369,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "video",
+      "question_ids": [
+        "direction",
+        "moving"
+      ],
+      "body_sha256": "bfe1877329873cd9fc998d9369363c22f715cd82891675a0492c9abffb2568ee",
+      "cold_ms": 362.9057689977344,
+      "warm_ms": 78.40929698431864,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "direction": {
+            "type": "choice",
+            "choice": "still",
+            "probabilities": {
+              "right": 0.18938157165481792,
+              "left": 0.13636305657294898,
+              "still": 0.6742553717722332
+            },
+            "confidence": 0.2239491070572186
+          },
+          "moving": {
+            "type": "noul",
+            "noul": 0.18735860661514958
+          }
+        },
+        "usage": {
+          "input_tokens": 263,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "two-videos",
+      "question_ids": [
+        "direction",
+        "moving"
+      ],
+      "body_sha256": "f7076b492af956a2fd48fe6a7630f2417ac5055c229835a1763ab8b94ac8a9dc",
+      "cold_ms": 105.09462800109759,
+      "warm_ms": 96.00553300697356,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "direction": {
+            "type": "choice",
+            "choice": "still",
+            "probabilities": {
+              "right": 0.11856629522791065,
+              "left": 0.09192960572347632,
+              "still": 0.7895040990486131
+            },
+            "confidence": 0.4003091496711487
+          },
+          "moving": {
+            "type": "noul",
+            "noul": 0.11535867704872259
+          }
+        },
+        "usage": {
+          "input_tokens": 323,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "image-and-video",
+      "question_ids": [
+        "direction",
+        "moving"
+      ],
+      "body_sha256": "512432aabc0817563c424d960b4b99da3fa6aa032ae58cce5c317e32161c7314",
+      "cold_ms": 113.85562698706053,
+      "warm_ms": 100.1545249891933,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "model": "d3-edge",
+        "answers": {
+          "direction": {
+            "type": "choice",
+            "choice": "right",
+            "probabilities": {
+              "right": 0.5755031962172625,
+              "left": 0.16935970646260856,
+              "still": 0.25513709732012885
+            },
+            "confidence": 0.11960357253039722
+          },
+          "moving": {
+            "type": "noul",
+            "noul": 0.4821940814794874
+          }
+        },
+        "usage": {
+          "input_tokens": 407,
+          "output_tokens": 0
+        }
+      }
+    }
+  ],
+  "engine": [
+    {
+      "id": "code",
+      "question_ids": [
+        "domain",
+        "reasoning",
+        "difficulty"
+      ],
+      "body_sha256": "ac3421c09bcd42fbac83aa2f8af90a9c2e7ea268cd002e9f6a6c020af43797c0",
+      "cold_ms": 73.86582298204303,
+      "warm_ms": 7.314872986171395,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "domain": {
+            "type": "choice",
+            "choice": "code",
+            "probabilities": {
+              "code": 0.9233917616554488,
+              "math": 0.0002245084183761611,
+              "other": 0.07638372992617504
+            },
+            "confidence": 0.8850876424831732
+          },
+          "reasoning": {
+            "type": "noul",
+            "noul": 0.024832483137281442
+          },
+          "difficulty": {
+            "type": "score",
+            "score": 0.07625024314271331,
+            "probabilities": {
+              "0": 0.9458826201891203,
+              "1": 0.0395350047192257,
+              "2": 0.007031886851474432,
+              "3": 0.007550488240179584
+            },
+            "confidence": 0.9237497568572867,
+            "legend": {
+              "0": "Trivial",
+              "1": "Moderate",
+              "2": "Hard",
+              "3": "Expert"
+            }
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 314,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "math",
+      "question_ids": [
+        "domain",
+        "reasoning",
+        "difficulty"
+      ],
+      "body_sha256": "3eff74e092be9a2fa273f238b384c11cb31fa819e8fbaf8e3675b992c4380477",
+      "cold_ms": 41.293506015790626,
+      "warm_ms": 6.501619005575776,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "domain": {
+            "type": "choice",
+            "choice": "math",
+            "probabilities": {
+              "code": 0.001747105432395417,
+              "math": 0.9491214998595061,
+              "other": 0.0491313947080985
+            },
+            "confidence": 0.9236822497892592
+          },
+          "reasoning": {
+            "type": "noul",
+            "noul": 0.47845667600631714
+          },
+          "difficulty": {
+            "type": "score",
+            "score": 0.7744216113937862,
+            "probabilities": {
+              "0": 0.5373632632114448,
+              "1": 0.2477377949796793,
+              "2": 0.11801300901252085,
+              "3": 0.09688593279635506
+            },
+            "confidence": 0.22557838860621382,
+            "legend": {
+              "0": "Trivial",
+              "1": "Moderate",
+              "2": "Hard",
+              "3": "Expert"
+            }
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 317,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "greeting",
+      "question_ids": [
+        "domain",
+        "reasoning",
+        "difficulty"
+      ],
+      "body_sha256": "f5b1a36def92e455a328529718a22953e796c8c4c8f06380f2fb47c25f010886",
+      "cold_ms": 34.054280986310914,
+      "warm_ms": 6.6507720039226115,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "domain": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "code": 0.005221362082310393,
+              "math": 0.0009822860611310889,
+              "other": 0.9937963518565586
+            },
+            "confidence": 0.9906945277848377
+          },
+          "reasoning": {
+            "type": "noul",
+            "noul": 0.017579230039731508
+          },
+          "difficulty": {
+            "type": "score",
+            "score": 0.02507030850856508,
+            "probabilities": {
+              "0": 0.9822709205629262,
+              "1": 0.012134296186307503,
+              "2": 0.00384833743004119,
+              "3": 0.0017464458207250653
+            },
+            "confidence": 0.9749296914914349,
+            "legend": {
+              "0": "Trivial",
+              "1": "Moderate",
+              "2": "Hard",
+              "3": "Expert"
+            }
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 287,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "unicode",
+      "question_ids": [
+        "domain",
+        "reasoning",
+        "difficulty"
+      ],
+      "body_sha256": "a679fd0d2d794db662bbbde896f2a93278a1a63da4f3b0a6506b810beff810df",
+      "cold_ms": 6.157135998364538,
+      "warm_ms": 6.282480986556038,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "domain": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "code": 0.334037232498252,
+              "math": 0.002100741416375922,
+              "other": 0.663862026085372
+            },
+            "confidence": 0.49579303912805806
+          },
+          "reasoning": {
+            "type": "noul",
+            "noul": 0.038239910628796954
+          },
+          "difficulty": {
+            "type": "score",
+            "score": 0.1733272354305472,
+            "probabilities": {
+              "0": 0.8947183389806933,
+              "1": 0.05293593869057366,
+              "2": 0.03664587024622556,
+              "3": 0.015699852082507477
+            },
+            "confidence": 0.8266727645694528,
+            "legend": {
+              "0": "Trivial",
+              "1": "Moderate",
+              "2": "Hard",
+              "3": "Expert"
+            }
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 332,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "json",
+      "question_ids": [
+        "domain",
+        "reasoning",
+        "difficulty"
+      ],
+      "body_sha256": "e91fa46be548fb8600ddc2f324c24a6918e3c0982cec4fa6eb01332d6a3a43be",
+      "cold_ms": 6.070606992579997,
+      "warm_ms": 5.9839510067831725,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "domain": {
+            "type": "choice",
+            "choice": "code",
+            "probabilities": {
+              "code": 0.928241342256466,
+              "math": 7.506695451014138e-05,
+              "other": 0.0716835907890238
+            },
+            "confidence": 0.8923620133846989
+          },
+          "reasoning": {
+            "type": "noul",
+            "noul": 0.030031840017623306
+          },
+          "difficulty": {
+            "type": "score",
+            "score": 0.07195527731904207,
+            "probabilities": {
+              "0": 0.95979976670194,
+              "1": 0.015620996208119907,
+              "2": 0.017403430158898135,
+              "3": 0.007175806931041962
+            },
+            "confidence": 0.928044722680958,
+            "legend": {
+              "0": "Trivial",
+              "1": "Moderate",
+              "2": "Hard",
+              "3": "Expert"
+            }
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 341,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "marker-text",
+      "question_ids": [
+        "domain",
+        "reasoning",
+        "difficulty"
+      ],
+      "body_sha256": "1488ea0796252bd9342d96b52a223d6157f8748f2e6368ae71b0a6ff59d8d936",
+      "cold_ms": 6.248368008527905,
+      "warm_ms": 5.85140599287115,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "domain": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "code": 0.1966740492857821,
+              "math": 0.0024655452506668297,
+              "other": 0.8008604054635511
+            },
+            "confidence": 0.7012906081953266
+          },
+          "reasoning": {
+            "type": "noul",
+            "noul": 0.2920707042259398
+          },
+          "difficulty": {
+            "type": "score",
+            "score": 1.0879693316225807,
+            "probabilities": {
+              "0": 0.4694898952619747,
+              "1": 0.08260193344053725,
+              "2": 0.33835711571042065,
+              "3": 0.10955105558706738
+            },
+            "confidence": 0.0,
+            "legend": {
+              "0": "Trivial",
+              "1": "Moderate",
+              "2": "Hard",
+              "3": "Expert"
+            }
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 341,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "long-text",
+      "question_ids": [
+        "domain",
+        "reasoning",
+        "difficulty"
+      ],
+      "body_sha256": "b4d2ac70e2c8d04dd6c2bd0b4748b47f51b6d20d73d3486e970599a714d14af8",
+      "cold_ms": 68.5185820038896,
+      "warm_ms": 43.0213600047864,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "domain": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "code": 0.26573372431671427,
+              "math": 0.008094707669768081,
+              "other": 0.7261715680135177
+            },
+            "confidence": 0.5892573520202765
+          },
+          "reasoning": {
+            "type": "noul",
+            "noul": 0.18422813321519693
+          },
+          "difficulty": {
+            "type": "score",
+            "score": 1.2855075597763062,
+            "probabilities": {
+              "0": 0.3461836576461792,
+              "1": 0.141140878200531,
+              "2": 0.39365971088409424,
+              "3": 0.11901575326919556
+            },
+            "confidence": 0.04747605323791504,
+            "legend": {
+              "0": "Trivial",
+              "1": "Moderate",
+              "2": "Hard",
+              "3": "Expert"
+            }
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 2207,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "questions-1",
+      "question_ids": [
+        "q0"
+      ],
+      "body_sha256": "575ca0e6a7d829af877d6de80d2e4c34aac21c4fa01edc37f9281f28a7f53c1a",
+      "cold_ms": 31.022321985801682,
+      "warm_ms": 4.895493999356404,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "q0": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 97,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "questions-8",
+      "question_ids": [
+        "q0",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ],
+      "body_sha256": "15e227d58dc23d93e0f7df90cd82eb2972f795bcdddb9b16d880b27734e86eb0",
+      "cold_ms": 34.154474997194484,
+      "warm_ms": 9.3608720053453,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "q0": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q1": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q2": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q3": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q4": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q5": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q6": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          },
+          "q7": {
+            "type": "noul",
+            "noul": 0.999096954215199
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 776,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "questions-9",
+      "question_ids": [
+        "q0",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8"
+      ],
+      "body_sha256": "687d7c8e3db302cf6d0616328d21adfca3c4a14513448f9edacf36c5cf05c5cc",
+      "cold_ms": 35.699510015547276,
+      "warm_ms": 9.048646985320374,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "q0": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q1": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q2": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q3": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q4": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q5": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q6": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q7": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q8": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 873,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "questions-12",
+      "question_ids": [
+        "q0",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8",
+        "q9",
+        "q10",
+        "q11"
+      ],
+      "body_sha256": "a3251970ced1e9475bf4b818bf82b2cd0b9ec9788a653e5e313e630b4cbb05cc",
+      "cold_ms": 35.39282002020627,
+      "warm_ms": 10.605778981698677,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "q0": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q1": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q2": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q3": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q4": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q5": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q6": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q7": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q8": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q9": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q10": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          },
+          "q11": {
+            "type": "noul",
+            "noul": 0.9990969538081133
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 1164,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "image-png",
+      "question_ids": [
+        "color",
+        "square"
+      ],
+      "body_sha256": "67b28bbad1d82f73e15097ba018d49dc767864bd53f4b76ea264619dda39a3a5",
+      "cold_ms": 106.40214101294987,
+      "warm_ms": 30.952881992561743,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "color": {
+            "type": "choice",
+            "choice": "red",
+            "probabilities": {
+              "red": 0.9992851244725182,
+              "blue": 0.0004953383866649305,
+              "green": 0.0002195371408169513
+            },
+            "confidence": 0.9989276867087771
+          },
+          "square": {
+            "type": "noul",
+            "noul": 0.988557807265762
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 341,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "image-jpeg",
+      "question_ids": [
+        "color",
+        "square"
+      ],
+      "body_sha256": "93383e311f58344fe6e164c7b17aea091a87c35efe100a88ecce5d6e21dedd2f",
+      "cold_ms": 83.77742100856267,
+      "warm_ms": 28.757344000041485,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "color": {
+            "type": "choice",
+            "choice": "red",
+            "probabilities": {
+              "red": 0.999117496906302,
+              "blue": 0.0006451700870873265,
+              "green": 0.00023733300661064646
+            },
+            "confidence": 0.9986762453594529
+          },
+          "square": {
+            "type": "noul",
+            "noul": 0.992222904698468
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 341,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "image-webp",
+      "question_ids": [
+        "color",
+        "square"
+      ],
+      "body_sha256": "a9d02ec3df7fd3eacb20282455595900a4c548555747223ae4f69fd8aee3d1f9",
+      "cold_ms": 101.37576700071804,
+      "warm_ms": 28.73632000409998,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "color": {
+            "type": "choice",
+            "choice": "red",
+            "probabilities": {
+              "red": 0.999142227441789,
+              "blue": 0.00062976505908078,
+              "green": 0.0002280074991301541
+            },
+            "confidence": 0.9987133411626834
+          },
+          "square": {
+            "type": "noul",
+            "noul": 0.98488079217418
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 341,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "multiple-images",
+      "question_ids": [
+        "domain",
+        "reasoning",
+        "difficulty"
+      ],
+      "body_sha256": "db51d6bfd122d6f30b6ede6326355a9ef1f00e41159af1513cb62d1782b10a78",
+      "cold_ms": 56.67842598631978,
+      "warm_ms": 30.346091982210055,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "domain": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "code": 0.027472448594102652,
+              "math": 0.0016307296993456422,
+              "other": 0.9708968217065517
+            },
+            "confidence": 0.9563452325598275
+          },
+          "reasoning": {
+            "type": "noul",
+            "noul": 0.07398684212585029
+          },
+          "difficulty": {
+            "type": "score",
+            "score": 0.4361723175944265,
+            "probabilities": {
+              "0": 0.6750633734224082,
+              "1": 0.23856448573252867,
+              "2": 0.06150859067329174,
+              "3": 0.024863550171771446
+            },
+            "confidence": 0.5638276824055735,
+            "legend": {
+              "0": "Trivial",
+              "1": "Moderate",
+              "2": "Hard",
+              "3": "Expert"
+            }
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 728,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "wide-image",
+      "question_ids": [
+        "color",
+        "square"
+      ],
+      "body_sha256": "31380ffee9a52726332d1b0d42e24fac33d25df7d5ef0dadf77a009f8c713cd2",
+      "cold_ms": 55.402766971383244,
+      "warm_ms": 28.62575900508091,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "color": {
+            "type": "choice",
+            "choice": "green",
+            "probabilities": {
+              "red": 0.0016785069125278892,
+              "blue": 0.005221286071219097,
+              "green": 0.993100207016253
+            },
+            "confidence": 0.9896503105243794
+          },
+          "square": {
+            "type": "noul",
+            "noul": 0.9849632749320296
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 369,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "video",
+      "question_ids": [
+        "direction",
+        "moving"
+      ],
+      "body_sha256": "bfe1877329873cd9fc998d9369363c22f715cd82891675a0492c9abffb2568ee",
+      "cold_ms": 112.43479602853768,
+      "warm_ms": 42.868014017585665,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "direction": {
+            "type": "choice",
+            "choice": "still",
+            "probabilities": {
+              "right": 0.18938157165481792,
+              "left": 0.13636305657294898,
+              "still": 0.6742553717722332
+            },
+            "confidence": 0.5113830576583497
+          },
+          "moving": {
+            "type": "noul",
+            "noul": 0.18735860661514958
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 263,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "two-videos",
+      "question_ids": [
+        "direction",
+        "moving"
+      ],
+      "body_sha256": "f7076b492af956a2fd48fe6a7630f2417ac5055c229835a1763ab8b94ac8a9dc",
+      "cold_ms": 52.51871299697086,
+      "warm_ms": 41.023903992027044,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "direction": {
+            "type": "choice",
+            "choice": "still",
+            "probabilities": {
+              "right": 0.11856629522791065,
+              "left": 0.09192960572347632,
+              "still": 0.7895040990486131
+            },
+            "confidence": 0.6842561485729196
+          },
+          "moving": {
+            "type": "noul",
+            "noul": 0.11535867704872259
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 323,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "image-and-video",
+      "question_ids": [
+        "direction",
+        "moving"
+      ],
+      "body_sha256": "512432aabc0817563c424d960b4b99da3fa6aa032ae58cce5c317e32161c7314",
+      "cold_ms": 60.861594014568254,
+      "warm_ms": 50.134887016611174,
+      "stable": true,
+      "status": 200,
+      "response": {
+        "answers": {
+          "direction": {
+            "type": "choice",
+            "choice": "right",
+            "probabilities": {
+              "right": 0.5755031962172625,
+              "left": 0.16935970646260856,
+              "still": 0.25513709732012885
+            },
+            "confidence": 0.3632547943258938
+          },
+          "moving": {
+            "type": "noul",
+            "noul": 0.4821940814794874
+          }
+        },
+        "model": "vllm-sr/d3-edge",
+        "usage": {
+          "input_tokens": 407,
+          "output_tokens": 0
+        }
+      }
+    }
+  ]
+}
