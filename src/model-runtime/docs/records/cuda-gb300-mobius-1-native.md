@@ -3,7 +3,7 @@
 **Partial native runtime record. GB300 recipe verification is pending review.**
 
 On 2026-12-30, the native runtime served `vllm-sr/mobius-1` on one NVIDIA GB300 (`gb300`, `cuda:sm_103`, 284,208 MiB).
-This record covers the default package only.
+The GB300 NVL4 tray has four GPUs. Each run used one GPU and the default package.
 
 ## Revisions and environment
 
@@ -72,4 +72,16 @@ The panel includes eight text requests and four synthetic color cards. The pinne
 
 ## Recipe Engine
 
-No released Engine evidence accompanies this native run. The published recipe remains unverified on GB300.
+The Kubernetes/Helm Engine CLI exited with code 1. The deployment uses a custom launch profile.
+
+The launch used `vllm-sr serve vllm-sr/mobius-1 -e --platform cuda --max-num-batched-tokens 16384 --max-num-seqs 1024` with the Kubernetes target, the revision above and the v0.5.0 image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:c76425953ba01af2b33649bd79b304ef272ef1df385d977ca29c4bdf9df87b92`.
+The chart restricted scheduling to one GPU, served on loopback and prefetched the pinned files into an offline cache. Docker deployment was outside this run.
+
+The deployment did not reach a verified ready GPU endpoint.
+
+The released image contained `vllm-srun 0.2.0`. The runtime reported no installed family for `vllm-sr/mobius-1`. Its installed packages lacked the MOBIUS implementation and family registration. The pinned files passed the cache digest check before this failure.
+
+The proposed NVIDIA settings ran with the checked-out runtime in the separate environment. Test a release containing the MOBIUS family and the required image support before marking this recipe verified.
+No completed Engine comparison was available.
+
+The Engine attempt did not meet all capture checks. The recipe retains its prior tested hardware list.
