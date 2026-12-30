@@ -58,3 +58,8 @@ records:
   hardware:
   - cpu
   - mi325x
+- source: src/model-runtime/docs/records/cuda-gb300-d3-lite-native.md
+  platforms:
+  - nvidia
+  hardware:
+  - gb300
