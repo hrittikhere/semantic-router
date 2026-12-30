@@ -54,3 +54,8 @@ records:
   - cpu
   hardware:
   - cpu
+- source: src/model-runtime/docs/records/cuda-gb300-vela3-lite-native.md
+  platforms:
+  - nvidia
+  hardware:
+  - gb300
