@@ -124,6 +124,16 @@ def test_mobius_has_its_mi300x_golden_answers():
         assert all(well_formed(answer) for answer in answers.values())
 
 
+def test_vela3_lite_sm_103_golden_answers():
+    from vllm_srun.plugins.decisions import well_formed
+
+    model = builtin.lookup("vllm-sr/vela3-lite")
+    assert model is not None
+    answers = model.golden_answers["cuda:sm_103"]
+    assert set(answers) == set(model.golden_answers["cuda:sm_89"])
+    assert all(well_formed(answer) for answer in answers.values())
+
+
 def test_a_later_revision_with_the_same_identity_gets_the_table_references(tmp_path):
     from vllm_srun.families.decision2.family import Decision2Family
     from vllm_srun.plugins.base import (
