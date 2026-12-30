@@ -3,7 +3,7 @@
 **Partial native runtime record. GB300 recipe verification is pending review.**
 
 On 2026-12-30, the native runtime served `vllm-sr/d3` on one NVIDIA GB300 (`gb300`, `cuda:sm_103`, 284,208 MiB).
-This record covers the default package only.
+The GB300 NVL4 tray has four GPUs. Each run used one GPU and the default package.
 
 ## Revisions and environment
 
@@ -86,4 +86,32 @@ On the marker request the package counted 323 input tokens and Start 2 counted 3
 
 ## Recipe Engine
 
-No released Engine evidence accompanies this native run. The published recipe remains unverified on GB300.
+The Kubernetes/Helm Engine CLI exited with code 0. The deployment uses a custom launch profile.
+
+The launch used `vllm-sr serve vllm-sr/d3 -e --platform cuda` with the Kubernetes target, the revision above and the v0.5.0 image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:c76425953ba01af2b33649bd79b304ef272ef1df385d977ca29c4bdf9df87b92`.
+The chart restricted scheduling to one GPU, served on loopback and prefetched the pinned files into an offline cache. Docker deployment was outside this run.
+
+The Engine reported one NVIDIA GB300 with compute capability 10.3 and driver `580.196.11`.
+Visible compute processes used 53,296 MiB at readiness.
+Visible compute processes used 51,986 MiB after the panel.
+The public smoke request returned HTTP 200. The panel capture exited with code 0.
+The public image request returned HTTP 200.
+Both public model lists identified the expected model. The smoke responses contained the expected question IDs and answer types.
+The Decision 3 panel used a separate 4.0 listener.
+
+The panel targets 19 requests and 68 questions. Counts below cover questions unless marked otherwise.
+Exact counts use the panel comparator. Usage differences count requests.
+The runtime checks probabilities and Noul at 0.02. Score and decision changes are reported separately.
+
+| Comparison | Exact | Within 0.02 | Decisions changed | Usage differences | Max probability difference | Max score difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Package vs Engine | 31/68 | 65/68 | 0 | 1 | 0.159993 | 0.246437 |
+
+- Package vs Engine had 1/19 requests exact, 68/68 questions checked, max Noul difference 0.0781683, max confidence difference 0.335754, usage changes on marker-text.
+  - 3 outliers or missing rows include `marker-text/domain`, `marker-text/reasoning`, `marker-text/difficulty`.
+
+- Package vs Engine has incomplete or invalid responses. Treat these counts as diagnostic.
+
+Repeated Engine responses differed on 7 of 19 requests. The affected requests were `json`, `marker-text`, `long-text`, `questions-12`, `multiple-images`, `video`, `two-videos`. The deployment reached readiness, but these differences invalidate the repeatability check. The scores above are diagnostic.
+
+The Engine attempt did not meet all capture checks. The recipe retains its prior tested hardware list.
