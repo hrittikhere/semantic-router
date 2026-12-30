@@ -1,0 +1,71 @@
+# vllm-sr/vela3-flash on NVIDIA GB300
+
+**Partial native runtime record. GB300 recipe verification is pending review.**
+
+On 2026-12-30, the native runtime served `vllm-sr/vela3-flash` on one NVIDIA GB300 (`gb300`, `cuda:sm_103`, 284,208 MiB).
+This record covers the default package only.
+
+## Revisions and environment
+
+- Model revision `af48828de3f9769795d8fc5c42d6cc337a1816b0`
+- Model SHA-256 `40fa0f040587d3df3159f30ea41755d7bf236551bed4371eb55b0db5bebfa7e2`
+- Runtime source `67078a5561bd4e74f4f6d88601ee81bac9c5bc24`, with the new registry entries
+- Container image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:c76425953ba01af2b33649bd79b304ef272ef1df385d977ca29c4bdf9df87b92`
+- NVIDIA driver `580.196.11`, CUDA build `12.8`, PyTorch `2.10.0+cu128`, Python `3.12.16`
+- Linux ARM64 manifest in the image index `sha256:285e0ef7fd88dd3cb2f3d5fb78658fe721df5d176f9d741b11e1b221ad816318`
+- Base `vllm-sr/d3-flash` at `8b35c853b90e777595ec36bacae820fe08ea077a`
+
+## Native startup checks
+
+Both starts used separate empty autotune caches and disabled the result cache. VRAM is total device memory in use at readiness.
+The checks use answers recorded on this GPU. They measure repeatability independently of package parity.
+
+| Start | Reference | Matched | VRAM at readiness |
+| --- | --- | ---: | ---: |
+| 1 | `cuda:sm_103` | 4/4 | 25,265 MiB |
+| 2 | `cuda:sm_103` | 4/4 | 25,265 MiB |
+
+## Native comparisons
+
+Panel SHA-256 for `vela-requests.jsonl` was `2801155367dec673074921ad8f66b417917e8d969b82f6b91feed02ba4f31542`.
+
+The input generator was `vela3_d3_parity.py`.
+
+The recorder also compared the new answers with prior device references. These comparisons do not verify other hardware.
+
+| Prior reference | Matched / checked |
+| --- | ---: |
+| `cuda:sm_89` | 4/4 |
+| `rocm` | 4/4 |
+
+The panel targets 40 requests and 290 questions. Counts below cover questions unless marked otherwise.
+Exact counts use the panel comparator. Usage differences count requests.
+The 0.02 column excludes errors, changed decisions, spans and thresholds. It checks both probability and score differences.
+
+| Comparison | Exact | Within 0.02 | Decisions changed | Usage differences | Max probability difference | Max score difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Package vs Start 1 | 64/290 | 271/290 | 0 | 0 | 0.0288566 | 0.0412639 |
+| Package vs Start 2 | 64/290 | 271/290 | 0 | 0 | 0.0288566 | 0.0412639 |
+| Start 1 vs Start 2 | 281/290 | 281/290 | 0 | 0 | 0 | 0 |
+
+- Package vs Start 1 had 9 question errors or missing comparisons, 6 span changes.
+  - 19 outliers or missing rows include `d3-0003/s6`, `d3-0006/intent`, `d3-0007/q0`, `d3-0007/opt`, `d3-0007/s6`, `d3-0007/s7`, `d3-0008/s8`, `d3-0011/domain`, `d3-0011/intent`, `d3-0011/s4`, `d3-0018/intent`, `d3-0019/s7`. The remaining 7 IDs are in the private report.
+- Package vs Start 2 had 9 question errors or missing comparisons, 6 span changes.
+  - 19 outliers or missing rows include `d3-0003/s6`, `d3-0006/intent`, `d3-0007/q0`, `d3-0007/opt`, `d3-0007/s6`, `d3-0007/s7`, `d3-0008/s8`, `d3-0011/domain`, `d3-0011/intent`, `d3-0011/s4`, `d3-0018/intent`, `d3-0019/s7`. The remaining 7 IDs are in the private report.
+- Start 1 vs Start 2 had 9 question errors or missing comparisons, 0 span changes.
+  - 9 outliers or missing rows include `d3-0006/intent`, `d3-0011/intent`, `d3-0018/intent`, `d3-0022/intent`, `d3-0024/intent`, `d3-0029/intent`, `d3-0031/intent`, `d3-0034/intent`, `d3-0038/intent`.
+
+The native comparator exited with a nonzero status. It also checks for a separate Engine capture. The tables above report the available native comparisons.
+
+## Diagnostic details
+
+The stricter comparison above counts errors as failures and includes score drift. The package tool treats some pairs of errors as matching and compares probabilities directly. Both summaries use the entire panel.
+
+- Start 1 matched 282/290 questions under the package tool’s direct row comparison.
+- For 9 questions, the package returned `invalid_question` and Start 1 returned `invalid_question`.
+- Start 2 matched 282/290 questions under the package tool’s direct row comparison.
+- For 9 questions, the package returned `invalid_question` and Start 2 returned `invalid_question`.
+
+## Recipe Engine
+
+No released Engine evidence accompanies this native run. The published recipe remains unverified on GB300.

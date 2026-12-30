@@ -219,7 +219,7 @@ models:
     summary: >-
       Vela 3.0 on d3-flash: a 9B decision model with trained adapters for the
       built-in questions and spans.
-    records: [vela3-d3-parity.md]
+    records: [vela3-d3-parity.md, cuda-gb300-vela3-flash-native.md]
   vllm-sr/vela3-turbo:
     page: vela3-turbo
     summary: >-
