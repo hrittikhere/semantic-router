@@ -3,7 +3,7 @@
 **Partial native runtime record. GB300 recipe verification is pending review.**
 
 On 2026-12-30, the native runtime served `vllm-sr/vela3-fast` on one NVIDIA GB300 (`gb300`, `cuda:sm_103`, 284,208 MiB).
-This record covers the default package only.
+The GB300 NVL4 tray has four GPUs. Each run used one GPU and the default package.
 
 ## Revisions and environment
 
@@ -71,4 +71,26 @@ The stricter comparison above counts errors as failures and includes score drift
 
 ## Recipe Engine
 
-No released Engine evidence accompanies this native run. The published recipe remains unverified on GB300.
+The Kubernetes/Helm Engine CLI exited with code 0. The deployment uses a custom launch profile.
+
+The launch used `vllm-sr serve vllm-sr/vela3-fast -e --platform cuda` with the Kubernetes target, the revision above and the v0.5.0 image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:c76425953ba01af2b33649bd79b304ef272ef1df385d977ca29c4bdf9df87b92`.
+The chart restricted scheduling to one GPU, served on loopback and prefetched the pinned files into an offline cache. Docker deployment was outside this run.
+
+The Engine reported one NVIDIA GB300 with compute capability 10.3 and driver `580.196.11`.
+Visible compute processes used 6,686 MiB at readiness.
+Visible compute processes used 10,530 MiB after the panel.
+The public smoke request returned HTTP 200. The panel capture exited with code 0.
+Both public model lists identified the expected model. The smoke responses contained the expected question IDs and answer types.
+
+The panel targets 73 requests and 323 questions. Counts below cover questions unless marked otherwise.
+Exact counts use the panel comparator. Usage differences count requests.
+The 0.02 column excludes errors, changed decisions, spans and thresholds. It checks both probability and score differences.
+
+| Comparison | Exact | Within 0.02 | Decisions changed | Usage differences | Max probability difference | Max score difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Package vs Engine | 224/323 | 311/323 | 0 | 3 | 0.0128189 | 0 |
+
+- Package vs Engine had 12 question errors or missing comparisons, 0 span changes.
+  - 12 outliers or missing rows include `g2-0017/router_factcheck`, `g2-0017/router_r_refusal`, `g2-0017/span_halu`, `g2-0029/span_relation`, `g2-0029/span_halu`, `g2-0029/router_scenario`, `g2-0029/router_modality`, `g2-0029/router_domain`, `g2-0035/router_p_cats`, `g2-0035/router_r_refusal`, `g2-0035/router_modality`, `g2-0035/router_r_harm`.
+
+The initial offline cache lacked the Hub file index. Restoring it from the verified file inventory allowed startup to finish. The launch duration includes that recovery.
