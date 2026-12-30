@@ -213,7 +213,7 @@ models:
     summary: >-
       Vela 3.0 on d3-mini: more accuracy than vela3-lite, with the built-in
       questions still on trained adapters and spans.
-    records: [vela3-d3-parity.md]
+    records: [vela3-d3-parity.md, cuda-gb300-vela3-mini-native.md]
   vllm-sr/vela3-flash:
     page: vela3-flash
     summary: >-
