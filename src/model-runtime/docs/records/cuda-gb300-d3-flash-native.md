@@ -3,7 +3,7 @@
 **Partial native runtime record. GB300 recipe verification is pending review.**
 
 On 2026-12-30, the native runtime served `vllm-sr/d3-flash` on one NVIDIA GB300 (`gb300`, `cuda:sm_103`, 284,208 MiB).
-This record covers the default package only.
+The GB300 NVL4 tray has four GPUs. Each run used one GPU and the default package.
 
 ## Revisions and environment
 
@@ -70,6 +70,41 @@ The full result above includes the literal-marker request. The table separates i
 On the marker request the package counted 323 input tokens and Start 1 counted 341.
 On the marker request the package counted 323 input tokens and Start 2 counted 341.
 
+### Literal text diagnostic
+
+A separate package process encoded the user-supplied markers as ordinary text and kept the template control tokens. Both calls used the original marker request. The captured token IDs repeated exactly. The tables above keep the original package scores.
+
+The package counted 323 input tokens before this change and 341 in the diagnostic.
+
+| Diagnostic package vs | Within 0.02 | Changed decisions | Max probability difference | Input tokens |
+| --- | ---: | ---: | ---: | ---: |
+| Original package | 1/3 | 0 | 0.265358 | 323 |
+| Start 1 | 3/3 | 0 | 0.00122382 | 341 |
+| Start 2 | 3/3 | 0 | 0.00122382 | 341 |
+| Engine | 3/3 | 0 | 0 | 341 |
+
 ## Recipe Engine
 
-No released Engine evidence accompanies this native run. The published recipe remains unverified on GB300.
+The Kubernetes/Helm Engine CLI exited with code 0. The deployment uses a custom launch profile.
+
+The launch used `vllm-sr serve vllm-sr/d3-flash -e --platform cuda` with the Kubernetes target, the revision above and the v0.5.0 image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:c76425953ba01af2b33649bd79b304ef272ef1df385d977ca29c4bdf9df87b92`.
+The chart restricted scheduling to one GPU, served on loopback and prefetched the pinned files into an offline cache. Docker deployment was outside this run.
+
+The Engine reported one NVIDIA GB300 with compute capability 10.3 and driver `580.196.11`.
+Visible compute processes used 20,012 MiB at readiness.
+Visible compute processes used 17,862 MiB after the panel.
+The public smoke request returned HTTP 200. The panel capture exited with code 0.
+The public image request returned HTTP 200.
+Both public model lists identified the expected model. The smoke responses contained the expected question IDs and answer types.
+The Decision 3 panel used a separate 4.0 listener.
+
+The panel targets 19 requests and 68 questions. Counts below cover questions unless marked otherwise.
+Exact counts use the panel comparator. Usage differences count requests.
+The runtime checks probabilities and Noul at 0.02. Score and decision changes are reported separately.
+
+| Comparison | Exact | Within 0.02 | Decisions changed | Usage differences | Max probability difference | Max score difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Package vs Engine | 42/68 | 66/68 | 0 | 1 | 0.265358 | 0.12906 |
+
+- Package vs Engine had 3/19 requests exact, 68/68 questions checked, max Noul difference 0.0170862, max confidence difference 0.687749, usage changes on marker-text.
+  - 2 outliers or missing rows include `marker-text/domain`, `marker-text/difficulty`.

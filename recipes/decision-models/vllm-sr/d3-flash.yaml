@@ -63,3 +63,8 @@ records:
   - amd
   hardware:
   - mi300x
+- source: src/model-runtime/docs/records/cuda-gb300-d3-flash-native.md
+  platforms:
+  - nvidia
+  hardware:
+  - gb300
