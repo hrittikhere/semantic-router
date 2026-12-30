@@ -2575,6 +2575,52 @@
      "type": "noul"
     }
    },
+   "cuda:sm_103": {
+    "difficulty": {
+     "confidence": 0.4885285039722649,
+     "legend": {
+      "0": "Trivial",
+      "1": "Moderate",
+      "2": "Hard"
+     },
+     "probabilities": {
+      "0": 0.6684991158647413,
+      "1": 0.32202077091869397,
+      "2": 0.009480113216564692
+     },
+     "score": 0.34098099735182336,
+     "type": "score"
+    },
+    "domain": {
+     "choice": "code",
+     "confidence": 0.9821432221547682,
+     "probabilities": {
+      "code": 0.9880954814365123,
+      "math": 0.006539883755375738,
+      "other": 0.005364634808111999
+     },
+     "type": "choice"
+    },
+    "image_colour": {
+     "choice": "other",
+     "confidence": 0.6464172688826418,
+     "probabilities": {
+      "blue": 0.01937713226413122,
+      "green": 0.2104165487418299,
+      "other": 0.7348129516619814,
+      "red": 0.03539336733205757
+     },
+     "type": "choice"
+    },
+    "image_photo": {
+     "noul": 0.006766458775451871,
+     "type": "noul"
+    },
+    "reasoning": {
+     "noul": 0.14657384157180786,
+     "type": "noul"
+    }
+   },
    "rocm:gfx942": {
     "difficulty": {
      "confidence": 0.4748461132298185,
@@ -2625,6 +2671,7 @@
   "revision": "2235850e24a41221d669e87578e87f845dd3388b",
   "torch": {
    "cpu": "2.14.1+cpu",
+   "cuda:sm_103": "2.10.0+cu128",
    "rocm:gfx942": "2.14.0+rocm10.1.0"
   }
  }
