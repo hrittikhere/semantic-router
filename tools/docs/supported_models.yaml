@@ -226,7 +226,7 @@ models:
       Vela 3.0 on d3-turbo, the largest Vela: it answers each request on
       d3-turbo's state-once path, then asks the router questions again with
       their adapters on.
-    records: [vela3-d3-parity.md, state-once.md]
+    records: [vela3-d3-parity.md, state-once.md, cuda-gb300-vela3-turbo-native.md]
   vllm-sr/vela3.1-pico-380m:
     page: vela3-1-pico-380m
     summary: >-
