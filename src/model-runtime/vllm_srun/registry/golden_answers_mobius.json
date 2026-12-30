@@ -1,6 +1,37 @@
 {
  "vllm-sr/mobius-1": {
   "answers": {
+   "cuda:sm_103": {
+    "difficulty": {
+     "confidence": 0.6207404173910618,
+     "legend": {
+      "0": "Trivial",
+      "1": "Moderate",
+      "2": "Hard"
+     },
+     "probabilities": {
+      "0": 0.166383296251297,
+      "1": 0.7471602559089661,
+      "2": 0.08645642548799515
+     },
+     "score": 0.9200731068849564,
+     "type": "score"
+    },
+    "domain": {
+     "choice": "code",
+     "confidence": 0.9903559221381822,
+     "probabilities": {
+      "code": 0.9935706147587883,
+      "math": 0.0037039452614733626,
+      "other": 0.0027254399797384346
+     },
+     "type": "choice"
+    },
+    "reasoning": {
+     "noul": 0.583814769899421,
+     "type": "noul"
+    }
+   },
    "rocm:gfx942": {
     "difficulty": {
      "confidence": 0.6227964535355568,
@@ -35,6 +66,7 @@
   },
   "revision": "e17c4ecd996d9f798a9ac6d5f3c2544ee79ea729",
   "torch": {
+   "cuda:sm_103": "2.14.1+cu130",
    "rocm:gfx942": "2.13.0+git733fca1"
   }
  },

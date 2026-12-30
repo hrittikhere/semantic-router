@@ -45,6 +45,16 @@ serving:
     validated_on:
     - mi300x
     - mi325x
+  nvidia:
+    args:
+    - --platform
+    - cuda
+    - --max-num-batched-tokens
+    - '16384'
+    - --max-num-seqs
+    - '1024'
+    device: cuda:0
+    replicas: true
 variants:
   default:
     precision: bf16

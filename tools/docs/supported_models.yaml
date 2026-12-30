@@ -277,7 +277,7 @@ models:
       verify answers, extract values, name relations, find spans and locate
       things in images and videos.
     api_question_types: [verify, extract, relation, span, box, track]
-    records: [rocm-mobius-1-parity.md, rocm-mobius-1-throughput.md, rocm-mobius-1-many-questions.md]
+    records: [rocm-mobius-1-parity.md, rocm-mobius-1-throughput.md, rocm-mobius-1-many-questions.md, cuda-gb300-mobius-1-native.md]
   vllm-sr/mobius-1-FP8:
     page: mobius-1-fp8
     title: MOBIUS-1 (30B) FP8

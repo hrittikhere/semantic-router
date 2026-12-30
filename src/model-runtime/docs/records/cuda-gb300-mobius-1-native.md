@@ -1,0 +1,75 @@
+# vllm-sr/mobius-1 on NVIDIA GB300
+
+**Partial native runtime record. GB300 recipe verification is pending review.**
+
+On 2026-12-30, the native runtime served `vllm-sr/mobius-1` on one NVIDIA GB300 (`gb300`, `cuda:sm_103`, 284,208 MiB).
+This record covers the default package only.
+
+## Revisions and environment
+
+- Model revision `e17c4ecd996d9f798a9ac6d5f3c2544ee79ea729`
+- Model SHA-256 `8e12d367605417b169cba87ae1ce36f107b81bfd8928e887c5c71f262a726424`
+- Runtime source `67078a5561bd4e74f4f6d88601ee81bac9c5bc24`, with the new registry entries
+- Container image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:c76425953ba01af2b33649bd79b304ef272ef1df385d977ca29c4bdf9df87b92`
+- NVIDIA driver `580.196.11`, CUDA build `13.0`, PyTorch `2.14.1+cu130`, Python `3.12.16`
+- Linux ARM64 manifest in the image index `sha256:285e0ef7fd88dd3cb2f3d5fb78658fe721df5d176f9d741b11e1b221ad816318`
+
+## Native startup checks
+
+Both starts used separate empty autotune caches and disabled the result cache. VRAM is total device memory in use at readiness.
+The checks use answers recorded on this GPU. They measure repeatability independently of package parity.
+
+| Start | Reference | Matched | VRAM at readiness |
+| --- | --- | ---: | ---: |
+| 1 | `cuda:sm_103` | 3/3 | 58,545 MiB |
+| 2 | `cuda:sm_103` | 3/3 | 58,543 MiB |
+
+Native launch limits were 16,384 batched tokens and 1,024 sequences.
+
+## Native comparisons
+
+Panel SHA-256 for `vela-requests.jsonl` was `0d4ca2b6b7bbcd4719e879b19360d8558cbbbf79dca1c3be7bd844ae3b347dd8`.
+
+The input generator was `vela_reference.py`.
+
+The recorder also compared the new answers with prior device references. These comparisons do not verify other hardware.
+
+| Prior reference | Matched / checked |
+| --- | ---: |
+| `rocm:gfx942` | 3/3 |
+
+The panel targets 12 requests and 32 questions. Counts below cover questions unless marked otherwise.
+Exact counts use the panel comparator. Usage differences count requests.
+The 0.02 column excludes errors, changed decisions, spans and thresholds. It checks both probability and score differences.
+
+| Comparison | Exact | Within 0.02 | Decisions changed | Usage differences | Max probability difference | Max score difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Package vs Start 1 | 0/32 | 32/32 | 0 | 8 | 0.00167686 | 0 |
+| Package vs Start 2 | 0/32 | 32/32 | 0 | 8 | 0.00167686 | 0 |
+| Start 1 vs Start 2 | 32/32 | 32/32 | 0 | 0 | 0 | 0 |
+| Package vs Package batched | 8/32 | 32/32 | 0 | 0 | 0.000185907 | 0 |
+| Start 1 vs Start 1 batched | 0/32 | 32/32 | 0 | 0 | 0.000980318 | 0 |
+| Start 2 vs Start 2 batched | 0/32 | 32/32 | 0 | 0 | 0.000980318 | 0 |
+| Package batched vs Start 1 batched | 0/32 | 32/32 | 0 | 8 | 0.00221986 | 0 |
+| Package batched vs Start 2 batched | 0/32 | 32/32 | 0 | 8 | 0.00221986 | 0 |
+
+- Package vs Start 1 had 0 question errors or missing comparisons, 0 span changes, panel-specific comparison 27/32 at 0.00018590688705444336.
+- Package vs Start 2 had 0 question errors or missing comparisons, 0 span changes, panel-specific comparison 27/32 at 0.00018590688705444336.
+- Start 1 vs Start 2 had 0 question errors or missing comparisons, 0 span changes, panel-specific comparison 32/32 at 0.00018590688705444336.
+- Package vs Package batched had 0 question errors or missing comparisons, 0 span changes, package batch baseline.
+- Start 1 vs Start 1 batched had 0 question errors or missing comparisons, 0 span changes, panel-specific comparison 28/32 at 0.00018590688705444336.
+- Start 2 vs Start 2 batched had 0 question errors or missing comparisons, 0 span changes, panel-specific comparison 28/32 at 0.00018590688705444336.
+- Package batched vs Start 1 batched had 0 question errors or missing comparisons, 0 span changes, panel-specific comparison 26/32 at 0.00018590688705444336.
+- Package batched vs Start 2 batched had 0 question errors or missing comparisons, 0 span changes, panel-specific comparison 26/32 at 0.00018590688705444336.
+
+The native comparator exited with a nonzero status. It also checks for a separate Engine capture. The tables above report the available native comparisons.
+
+## Diagnostic details
+
+The published image failed the Lanczos resize check. Both native starts used an isolated environment with image support. The Engine results below cover the published image separately.
+
+The panel includes eight text requests and four synthetic color cards. The pinned package provided the individual reference answers. Its packed forward pass covered Choice and Noul, with spans read per request. PDF and video are outside this panel.
+
+## Recipe Engine
+
+No released Engine evidence accompanies this native run. The published recipe remains unverified on GB300.
