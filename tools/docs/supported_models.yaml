@@ -70,7 +70,7 @@ models:
     summary: >-
       A 9B Decision 3.0 model for your own questions about text, images and
       video, and the base of vela3-flash.
-    records: [decision3-parity.md]
+    records: [decision3-parity.md, cuda-gb300-d3-flash-native.md]
   vllm-sr/d3:
     page: d3
     summary: >-
