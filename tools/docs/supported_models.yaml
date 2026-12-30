@@ -77,7 +77,7 @@ models:
       The 27B Decision 3.0 model, the family's largest, for your own questions
       about text, images and video. Its quantized packages hold it in a third
       to three fifths of the memory.
-    records: [decision3-parity.md, decision3-quantized.md, decision3-device-memory.md]
+    records: [decision3-parity.md, decision3-quantized.md, decision3-device-memory.md, cuda-gb300-d3-native.md]
     quantized_packages:
       - vllm-sr/d3-FP8
       - vllm-sr/d3-W4A16-AWQ

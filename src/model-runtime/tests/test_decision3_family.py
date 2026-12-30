@@ -765,6 +765,9 @@ def test_every_model_records_goldens_and_kernel_choices(model):
         expected.add("rocm:gfx942")
     elif model.repo_id == "vllm-sr/d3-mini":
         expected.update({"npu", "npu:Ascend950DT"})
+    if model.repo_id == "vllm-sr/d3":
+        expected.add("cuda:sm_103")
+        devices.add("cuda:sm_103")
     assert set(model.golden_answers) == expected
     for answers in model.golden_answers.values():
         assert set(answers) == {
@@ -786,6 +789,8 @@ def test_every_model_records_goldens_and_kernel_choices(model):
         choices = model.kernel_choices[device]
         assert choices["fla"] == "0.5.2"
         assert set(choices["kernels"]) == FLA_KERNELS
+    if "cuda:sm_103" in devices:
+        assert model.kernel_choices["cuda:sm_103"]["triton"] == "3.6.0"
     if "cuda:sm_89" in devices:
         assert model.kernel_choices["cuda:sm_89"]["triton"] == "3.6.0"
 

@@ -1,0 +1,89 @@
+# vllm-sr/d3 on NVIDIA GB300
+
+**Partial native runtime record. GB300 recipe verification is pending review.**
+
+On 2026-12-30, the native runtime served `vllm-sr/d3` on one NVIDIA GB300 (`gb300`, `cuda:sm_103`, 284,208 MiB).
+This record covers the default package only.
+
+## Revisions and environment
+
+- Model revision `cbff3a3cb0b074b6585fe9f747b9f9f5557a0e75`
+- Model SHA-256 `0e439bebbbbf80d9e1b601c56c55a6fc3a6502b4e396cbbb5f3c3f3acc1d607b`
+- Runtime source `67078a5561bd4e74f4f6d88601ee81bac9c5bc24`, with the new registry entries
+- Container image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:c76425953ba01af2b33649bd79b304ef272ef1df385d977ca29c4bdf9df87b92`
+- NVIDIA driver `580.196.11`, CUDA build `12.8`, PyTorch `2.10.0+cu128`, Python `3.12.16`
+- Linux ARM64 manifest in the image index `sha256:285e0ef7fd88dd3cb2f3d5fb78658fe721df5d176f9d741b11e1b221ad816318`
+- FLA `0.5.2` and Triton `3.6.0`. The runtime used traced kernel lookups and a 4.0 listener.
+
+## Native startup checks
+
+Both starts used separate empty autotune caches and disabled the result cache. VRAM is total device memory in use at readiness.
+The checks use answers recorded on this GPU. They measure repeatability independently of package parity.
+
+| Start | Reference | Matched | VRAM at readiness |
+| --- | --- | ---: | ---: |
+| 1 | `cuda:sm_103` | 5/5 | 53,491 MiB |
+| 2 | `cuda:sm_103` | 5/5 | 53,492 MiB |
+
+## Native comparisons
+
+Panel SHA-256 for `panel.json` was `d0c4b8c8389312eecb1d8575f06c200a925450d770e9cfc90c1e793827d7cf88`.
+
+The recorder also compared the new answers with prior device references. These comparisons do not verify other hardware.
+
+| Prior reference | Matched / checked |
+| --- | ---: |
+| `cpu` | 5/5 |
+| `cpu:x86_64:avx2:bf16_emulated@bfloat16` | 5/5 |
+| `cpu:x86_64:avx512:bf16_native:amd:zentorch@bfloat16` | 5/5 |
+| `cpu:x86_64:avx512:bf16_native:amd@bfloat16` | 5/5 |
+| `cpu@bfloat16` | 5/5 |
+| `rocm` | 5/5 |
+
+The panel targets 19 requests and 68 questions. Counts below cover questions unless marked otherwise.
+Exact counts use the panel comparator. Usage differences count requests.
+The runtime checks probabilities and Noul at 0.02. Score and decision changes are reported separately.
+
+| Comparison | Exact | Within 0.02 | Decisions changed | Usage differences | Max probability difference | Max score difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Package vs Start 1 | 4/68 | 65/68 | 0 | 1 | 0.161151 | 0.247027 |
+| Package vs Start 2 | 2/68 | 65/68 | 0 | 1 | 0.162441 | 0.249337 |
+| Start 1 vs Start 2 | 56/68 | 68/68 | 0 | 0 | 0.0171935 | 0.0144759 |
+
+- Package vs Start 1 had 0/19 requests exact, 68/68 questions checked, max Noul difference 0.0825326, max confidence difference 0.333986, usage changes on marker-text.
+  - 3 outliers or missing rows include `marker-text/domain`, `marker-text/reasoning`, `marker-text/difficulty`.
+- Package vs Start 2 had 0/19 requests exact, 68/68 questions checked, max Noul difference 0.0825326, max confidence difference 0.333986, usage changes on marker-text.
+  - 3 outliers or missing rows include `marker-text/domain`, `marker-text/reasoning`, `marker-text/difficulty`.
+- Start 1 vs Start 2 had 8/19 requests exact, 68/68 questions checked, max Noul difference 0.00511712, max confidence difference 0.0257903.
+
+- Package vs Start 1 has incomplete or invalid responses. Treat these counts as diagnostic.
+- Package vs Start 2 has incomplete or invalid responses. Treat these counts as diagnostic.
+- Start 1 vs Start 2 has incomplete or invalid responses. Treat these counts as diagnostic.
+
+The native comparator exited with a nonzero status. It also checks for a separate Engine capture. The tables above report the available native comparisons.
+
+## Diagnostic details
+
+The first start in an earlier attempt failed the golden-answer determinism check. Its second start matched 5/5. The tables show a fresh two-start run with the same checks. The earlier failure remains unresolved.
+
+Two further attempts failed the same check during recording, including one with `CUBLAS_WORKSPACE_CONFIG=:4096:8`. The two starts in the tables reused the original measured kernel choices, golden answers and package panel. Both set `CUDA_LAUNCH_BLOCKING=1` and recorded each pair of golden outputs. The exact comparison stayed enabled. These diagnostics do not establish repeatability under normal asynchronous execution.
+
+- Package had differing repeated responses on 8/19 requests.
+- Start 1 had differing repeated responses on 9/19 requests.
+- Start 2 had differing repeated responses on 6/19 requests.
+
+These differences invalidate the full repeatability check. One unstable request was the literal marker case on Start 1. The separate marker experiment cannot establish parity and is excluded from the counts.
+
+The full result above includes the literal-marker request. The table separates its questions for diagnosis. The native prompt encoder treats markers in user input as text. The captured token counts alone cannot determine the cause of any score change.
+
+| Comparison | Marker questions within 0.02 | Other questions within 0.02 | Largest probability difference on other questions |
+| --- | ---: | ---: | ---: |
+| Package vs Start 1 | 0/3 | 65/65 | 0.0147589 |
+| Package vs Start 2 | 0/3 | 65/65 | 0.0186625 |
+
+On the marker request the package counted 323 input tokens and Start 1 counted 341.
+On the marker request the package counted 323 input tokens and Start 2 counted 341.
+
+## Recipe Engine
+
+No released Engine evidence accompanies this native run. The published recipe remains unverified on GB300.
