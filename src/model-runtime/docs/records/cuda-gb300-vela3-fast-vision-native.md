@@ -1,0 +1,66 @@
+# vllm-sr/vela3-fast-vision on NVIDIA GB300
+
+**Partial native runtime record. GB300 recipe verification is pending review.**
+
+On 2026-12-30, the native runtime served `vllm-sr/vela3-fast-vision` on one NVIDIA GB300 (`gb300`, `cuda:sm_103`, 284,208 MiB).
+This record covers the default package only.
+
+## Revisions and environment
+
+- Model revision `1e13154c1c2137654c79c4a08b912f0085bf9fe8`
+- Model SHA-256 `2ed592892d7403c1a751ec06670d4cbaf1da9c0d248c045aced2712d164c7709`
+- Runtime source `67078a5561bd4e74f4f6d88601ee81bac9c5bc24`, with the new registry entries
+- Container image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:c76425953ba01af2b33649bd79b304ef272ef1df385d977ca29c4bdf9df87b92`
+- NVIDIA driver `580.196.11`, CUDA build `13.0`, PyTorch `2.14.1+cu130`, Python `3.12.16`
+- Linux ARM64 manifest in the image index `sha256:285e0ef7fd88dd3cb2f3d5fb78658fe721df5d176f9d741b11e1b221ad816318`
+- Custom vision environment with torchvision `0.29.1+cu130`. This does not establish support in the stock image.
+
+## Native startup checks
+
+Both starts used separate empty autotune caches and disabled the result cache. VRAM is total device memory in use at readiness.
+The checks use answers recorded on this GPU. They measure repeatability independently of reference parity.
+
+| Start | Reference | Matched | VRAM at readiness |
+| --- | --- | ---: | ---: |
+| 1 | `cuda:sm_103` | 4/4 | 2,986 MiB |
+| 2 | `cuda:sm_103` | 4/4 | 2,989 MiB |
+
+## Native comparisons
+
+Panel SHA-256 for `vela-requests.jsonl` was `fb5305426ff038078d31d624f11364e9d520859bcac8e2efb601842abbaccc93`.
+
+The input generator was `vela3v_parity.py`.
+
+The recorder also compared the new answers with prior device references. These comparisons do not verify other hardware.
+
+| Prior reference | Matched / checked |
+| --- | ---: |
+| `cpu` | 4/4 |
+| `cuda:sm_90` | 4/4 |
+| `rocm:gfx942` | 4/4 |
+
+The panel targets 14 requests and 20 questions. Counts below cover questions unless marked otherwise.
+Exact counts use the panel comparator. Usage differences count requests.
+The 0.02 column excludes errors, changed decisions, spans and thresholds. It checks both probability and score differences.
+
+| Comparison | Exact | Within 0.02 | Decisions changed | Usage differences | Max probability difference | Max score difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Transformers reference vs Start 1 | 20/20 | 20/20 | 0 | 0 | 0 | 0 |
+| Transformers reference vs Start 2 | 20/20 | 20/20 | 0 | 0 | 0 | 0 |
+| Start 1 vs Start 2 | 20/20 | 20/20 | 0 | 0 | 0 | 0 |
+
+- Transformers reference vs Start 1 had 0 question errors or missing comparisons, 0 span changes.
+- Transformers reference vs Start 2 had 0 question errors or missing comparisons, 0 span changes.
+- Start 1 vs Start 2 had 0 question errors or missing comparisons, 0 span changes.
+
+The native comparator exited with a nonzero status. It also checks for a separate Engine capture. The tables above report the available native comparisons.
+
+## Diagnostic details
+
+The CUDA reference used Transformers `5.20.2` with the pinned backbone and decision head. It ran in process. The HTTP panel covers text and inline images. It omits the upstream blank state with no image because the endpoint requires input.
+
+The published image’s PyTorch `2.10.0+cu128` failed the Lanczos resize check, which requires PyTorch 2.12 or later. Both successful native starts used the separate vision environment.
+
+## Recipe Engine
+
+No released Engine evidence accompanies this native run. The published recipe remains unverified on GB300.

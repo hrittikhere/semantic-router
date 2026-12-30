@@ -89,7 +89,10 @@ def test_every_entry_has_its_recorded_golden_answers() -> None:
     assert all(well_formed(answer) for answer in answers.values())
     for model in MODELS:
         cpu = model.golden_answers["cpu"]
-        for device in ("cuda:sm_90", "rocm:gfx942"):
+        devices = ["cuda:sm_90", "rocm:gfx942"]
+        if model.repo_id == "vllm-sr/vela3-fast-vision":
+            devices.append("cuda:sm_103")
+        for device in devices:
             gpu = model.golden_answers[device]
             assert compare_answers(cpu, gpu, GPU_TOLERANCE) == (len(cpu), len(cpu))
 

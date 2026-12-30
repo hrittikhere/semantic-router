@@ -321,6 +321,37 @@
      "type": "noul"
     }
    },
+   "cuda:sm_103": {
+    "document": {
+     "choice": "invoice",
+     "confidence": 0.969836413860321,
+     "probabilities": {
+      "contract": 0.011127087287604809,
+      "invoice": 0.9798909425735474,
+      "other": 0.008982046507298946
+     },
+     "type": "choice"
+    },
+    "image_colour": {
+     "choice": "red",
+     "confidence": 0.4490196704864502,
+     "probabilities": {
+      "blue": 0.2960171699523926,
+      "green": 0.03298710659146309,
+      "other": 0.08423101902008057,
+      "red": 0.5867647528648376
+     },
+     "type": "choice"
+    },
+    "image_photo": {
+     "noul": 0.21957074105739594,
+     "type": "noul"
+    },
+    "overdue": {
+     "noul": 0.41879507899284363,
+     "type": "noul"
+    }
+   },
    "cuda:sm_90": {
     "document": {
      "choice": "invoice",
@@ -387,6 +418,7 @@
   "revision": "1e13154c1c2137654c79c4a08b912f0085bf9fe8",
   "torch": {
    "cpu": "2.14.1",
+   "cuda:sm_103": "2.14.1+cu130",
    "cuda:sm_90": "2.14.1+cu130",
    "rocm:gfx942": "2.14.0+rocm10.1.0"
   }
