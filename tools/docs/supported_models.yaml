@@ -100,7 +100,7 @@ models:
       front of its state, so every question sees what else is asked. It is also
       offered as a hosted System One API.
     api_question_types: [box, track]
-    records: [d3-ultra.md, state-once.md]
+    records: [d3-ultra.md, state-once.md, cuda-gb300-d3-ultra-native.md]
 
   vllm-sr/Decision-2.0-Kai-0.6B:
     page: kai-0-6b

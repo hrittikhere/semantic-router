@@ -12130,6 +12130,260 @@
           ]
         },
         "triton": "3.8.0"
+      },
+      "cuda:sm_103": {
+        "fla": "0.5.2",
+        "kernels": {
+          "chunk_fwd_kernel_o": [
+            {
+              "config": {
+                "ir_override": null,
+                "kwargs": {
+                  "BK": 32,
+                  "BV": 32
+                },
+                "maxnreg": null,
+                "num_ctas": 1,
+                "num_stages": 3,
+                "num_warps": 2
+              },
+              "key": [
+                48,
+                48,
+                128,
+                128,
+                64,
+                false,
+                "torch.bfloat16",
+                "torch.bfloat16",
+                "torch.bfloat16",
+                "torch.bfloat16",
+                "torch.float32",
+                "torch.bfloat16"
+              ]
+            }
+          ],
+          "chunk_gated_delta_rule_fwd_kernel_h_blockdim64": [
+            {
+              "config": {
+                "ir_override": null,
+                "kwargs": {
+                  "BV": 32
+                },
+                "maxnreg": null,
+                "num_ctas": 1,
+                "num_stages": 3,
+                "num_warps": 2
+              },
+              "key": [
+                48,
+                48,
+                128,
+                128,
+                64,
+                false,
+                "torch.bfloat16",
+                "torch.bfloat16",
+                "torch.bfloat16",
+                "torch.bfloat16",
+                "torch.float32",
+                "torch.bfloat16",
+                "torch.float32"
+              ]
+            }
+          ],
+          "chunk_gated_delta_rule_fwd_kkt_solve_kernel": [
+            {
+              "config": {
+                "ir_override": null,
+                "kwargs": {
+                  "BK": 64
+                },
+                "maxnreg": null,
+                "num_ctas": 1,
+                "num_stages": 3,
+                "num_warps": 2
+              },
+              "key": [
+                48,
+                48,
+                128,
+                16,
+                "torch.bfloat16",
+                "torch.float32",
+                "torch.bfloat16",
+                "torch.bfloat16"
+              ]
+            }
+          ],
+          "chunk_local_cumsum_scalar_kernel": [
+            {
+              "config": {
+                "ir_override": null,
+                "kwargs": {},
+                "maxnreg": null,
+                "num_ctas": 1,
+                "num_stages": 3,
+                "num_warps": 2
+              },
+              "key": [
+                1,
+                48,
+                64,
+                false,
+                false,
+                "torch.float32",
+                "torch.float32"
+              ]
+            },
+            {
+              "config": {
+                "ir_override": null,
+                "kwargs": {},
+                "maxnreg": null,
+                "num_ctas": 1,
+                "num_stages": 3,
+                "num_warps": 1
+              },
+              "key": [
+                12,
+                48,
+                64,
+                false,
+                false,
+                "torch.float32",
+                "torch.float32"
+              ]
+            },
+            {
+              "config": {
+                "ir_override": null,
+                "kwargs": {},
+                "maxnreg": null,
+                "num_ctas": 1,
+                "num_stages": 3,
+                "num_warps": 1
+              },
+              "key": [
+                2,
+                48,
+                64,
+                false,
+                false,
+                "torch.float32",
+                "torch.float32"
+              ]
+            },
+            {
+              "config": {
+                "ir_override": null,
+                "kwargs": {},
+                "maxnreg": null,
+                "num_ctas": 1,
+                "num_stages": 3,
+                "num_warps": 8
+              },
+              "key": [
+                3,
+                48,
+                64,
+                false,
+                false,
+                "torch.float32",
+                "torch.float32"
+              ]
+            },
+            {
+              "config": {
+                "ir_override": null,
+                "kwargs": {},
+                "maxnreg": null,
+                "num_ctas": 1,
+                "num_stages": 3,
+                "num_warps": 1
+              },
+              "key": [
+                8,
+                48,
+                64,
+                false,
+                false,
+                "torch.float32",
+                "torch.float32"
+              ]
+            },
+            {
+              "config": {
+                "ir_override": null,
+                "kwargs": {},
+                "maxnreg": null,
+                "num_ctas": 1,
+                "num_stages": 3,
+                "num_warps": 4
+              },
+              "key": [
+                9,
+                48,
+                64,
+                false,
+                false,
+                "torch.float32",
+                "torch.float32"
+              ]
+            }
+          ],
+          "l2norm_fwd_kernel": [
+            {
+              "config": {
+                "ir_override": null,
+                "kwargs": {
+                  "BT": 8
+                },
+                "maxnreg": null,
+                "num_ctas": 1,
+                "num_stages": 3,
+                "num_warps": 4
+              },
+              "key": [
+                128,
+                1,
+                "torch.bfloat16",
+                "torch.bfloat16",
+                "torch.float32"
+              ]
+            }
+          ],
+          "recompute_w_u_fwd_kernel": [
+            {
+              "config": {
+                "ir_override": null,
+                "kwargs": {},
+                "maxnreg": null,
+                "num_ctas": 1,
+                "num_stages": 4,
+                "num_warps": 8
+              },
+              "key": [
+                48,
+                48,
+                128,
+                128,
+                64,
+                64,
+                64,
+                false,
+                "torch.bfloat16",
+                "torch.bfloat16",
+                "torch.bfloat16",
+                "torch.bfloat16",
+                "torch.bfloat16",
+                "torch.bfloat16",
+                "torch.float32"
+              ]
+            }
+          ]
+        },
+        "triton": "3.6.0"
       }
     },
     "revision": "52ba9e7a00402f9560c7fba8c039608e7ddee7fb"
