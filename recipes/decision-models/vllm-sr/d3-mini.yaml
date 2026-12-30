@@ -62,3 +62,8 @@ records:
   - cpu
   hardware:
   - cpu
+- source: src/model-runtime/docs/records/cuda-gb300-d3-mini-native.md
+  platforms:
+  - nvidia
+  hardware:
+  - gb300
