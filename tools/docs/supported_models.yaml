@@ -186,7 +186,7 @@ models:
       The default decision model. A CPU-friendly encoder with trained adapters
       for every built-in routing question, calibrated thresholds, and spans for
       PII and hallucination checks.
-    records: [vela3-parity.md, cuda-vela3-parity.md, vela3-router-signals.md, rocm-vela3-golden-answers.md]
+    records: [vela3-parity.md, cuda-vela3-parity.md, vela3-router-signals.md, rocm-vela3-golden-answers.md, cuda-gb300-vela3-fast-native.md]
   vllm-sr/vela3.1-fast:
     page: vela3-1-fast
     family_label: Vela 3.1

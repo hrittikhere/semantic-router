@@ -1,0 +1,74 @@
+# vllm-sr/vela3-fast on NVIDIA GB300
+
+**Partial native runtime record. GB300 recipe verification is pending review.**
+
+On 2026-12-30, the native runtime served `vllm-sr/vela3-fast` on one NVIDIA GB300 (`gb300`, `cuda:sm_103`, 284,208 MiB).
+This record covers the default package only.
+
+## Revisions and environment
+
+- Model revision `7cbefd4b92b57234bd0ffb9872451e81abcdac79`
+- Model SHA-256 `5b6858010269f2ce83ee59fdb94b920fac550741970dc045b4b479b86bb6cf92`
+- Runtime source `67078a5561bd4e74f4f6d88601ee81bac9c5bc24`, with the new registry entries
+- Container image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:c76425953ba01af2b33649bd79b304ef272ef1df385d977ca29c4bdf9df87b92`
+- NVIDIA driver `580.196.11`, CUDA build `12.8`, PyTorch `2.10.0+cu128`, Python `3.12.16`
+- Linux ARM64 manifest in the image index `sha256:285e0ef7fd88dd3cb2f3d5fb78658fe721df5d176f9d741b11e1b221ad816318`
+
+## Native startup checks
+
+Both starts used separate empty autotune caches and disabled the result cache. VRAM is total device memory in use at readiness.
+The checks use answers recorded on this GPU. They measure repeatability independently of package parity.
+
+| Start | Reference | Matched | VRAM at readiness |
+| --- | --- | ---: | ---: |
+| 1 | `cuda:sm_103` | 8/8 | 7,591 MiB |
+| 2 | `cuda:sm_103` | 8/8 | 7,590 MiB |
+
+## Native comparisons
+
+Panel SHA-256 for `vela-requests.jsonl` was `7a9fa9c5cb27c5dc59f15f5008453cb238954cfbf62a2ec7ba8c99b17b4b9f16`.
+
+The input generator was `vela3_parity.py`.
+
+The recorder also compared the new answers with prior device references. These comparisons do not verify other hardware.
+
+| Prior reference | Matched / checked |
+| --- | ---: |
+| `cpu` | 8/8 |
+| `cpu:x86_64:avx2:bf16_emulated` | 8/8 |
+| `cuda:sm_90` | 8/8 |
+| `rocm:gfx942` | 8/8 |
+
+The panel targets 73 requests and 323 questions. Counts below cover questions unless marked otherwise.
+Exact counts use the panel comparator. Usage differences count requests.
+The 0.02 column excludes errors, changed decisions, spans and thresholds. It checks both probability and score differences.
+
+| Comparison | Exact | Within 0.02 | Decisions changed | Usage differences | Max probability difference | Max score difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Package vs Start 1 | 224/323 | 311/323 | 0 | 3 | 0.0128189 | 0 |
+| Package vs Start 2 | 224/323 | 311/323 | 0 | 3 | 0.0128189 | 0 |
+| Start 1 vs Start 2 | 315/323 | 315/323 | 0 | 0 | 0 | 0 |
+
+- Package vs Start 1 had 12 question errors or missing comparisons, 0 span changes.
+  - 12 outliers or missing rows include `g2-0017/router_factcheck`, `g2-0017/router_r_refusal`, `g2-0017/span_halu`, `g2-0029/span_relation`, `g2-0029/span_halu`, `g2-0029/router_scenario`, `g2-0029/router_modality`, `g2-0029/router_domain`, `g2-0035/router_p_cats`, `g2-0035/router_r_refusal`, `g2-0035/router_modality`, `g2-0035/router_r_harm`.
+- Package vs Start 2 had 12 question errors or missing comparisons, 0 span changes.
+  - 12 outliers or missing rows include `g2-0017/router_factcheck`, `g2-0017/router_r_refusal`, `g2-0017/span_halu`, `g2-0029/span_relation`, `g2-0029/span_halu`, `g2-0029/router_scenario`, `g2-0029/router_modality`, `g2-0029/router_domain`, `g2-0035/router_p_cats`, `g2-0035/router_r_refusal`, `g2-0035/router_modality`, `g2-0035/router_r_harm`.
+- Start 1 vs Start 2 had 8 question errors or missing comparisons, 0 span changes.
+  - 8 outliers or missing rows include `g2-0017/router_r_refusal`, `g2-0017/span_halu`, `g2-0029/span_relation`, `g2-0029/span_halu`, `g2-0029/router_domain`, `g2-0035/router_r_refusal`, `g2-0035/router_modality`, `g2-0035/router_r_harm`.
+
+The native comparator exited with a nonzero status. It also checks for a separate Engine capture. The tables above report the available native comparisons.
+
+## Diagnostic details
+
+The stricter comparison above counts errors as failures and includes score drift. The package tool treats some pairs of errors as matching and compares probabilities directly. Both summaries use the entire panel.
+
+- Start 1 matched 319/323 questions under the package tool’s direct row comparison.
+- For 8 questions, the package returned `invalid_question` and Start 1 returned `max_length_exceeded`.
+- For 4 questions, the package returned `invalid_question` and Start 1 answered.
+- Start 2 matched 319/323 questions under the package tool’s direct row comparison.
+- For 8 questions, the package returned `invalid_question` and Start 2 returned `max_length_exceeded`.
+- For 4 questions, the package returned `invalid_question` and Start 2 answered.
+
+## Recipe Engine
+
+No released Engine evidence accompanies this native run. The published recipe remains unverified on GB300.
