@@ -3,7 +3,7 @@
 **Partial native runtime record. GB300 recipe verification is pending review.**
 
 On 2026-12-30, the native runtime served `vllm-sr/vela3-turbo` on one NVIDIA GB300 (`gb300`, `cuda:sm_103`, 284,208 MiB).
-This record covers the default package only.
+The GB300 NVL4 tray has four GPUs. Each run used one GPU and the default package.
 
 ## Revisions and environment
 
@@ -67,4 +67,24 @@ The stricter comparison above counts errors as failures and includes score drift
 
 ## Recipe Engine
 
-No released Engine evidence accompanies this native run. The published recipe remains unverified on GB300.
+The Kubernetes/Helm Engine CLI exited with code 0. The deployment uses a custom launch profile.
+
+The launch used `vllm-sr serve vllm-sr/vela3-turbo -e --platform cuda` with the Kubernetes target, the revision above and the v0.5.0 image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:c76425953ba01af2b33649bd79b304ef272ef1df385d977ca29c4bdf9df87b92`.
+The chart restricted scheduling to one GPU, served on loopback and prefetched the pinned files into an offline cache. Docker deployment was outside this run.
+
+The Engine reported one NVIDIA GB300 with compute capability 10.3 and driver `580.196.11`.
+Visible compute processes used 58,476 MiB at readiness.
+Visible compute processes used 58,762 MiB after the panel.
+The public smoke request returned HTTP 200. The panel capture exited with code 0.
+Both public model lists identified the expected model. The smoke responses contained the expected question IDs and answer types.
+
+The panel targets 40 requests and 290 questions. Counts below cover questions unless marked otherwise.
+Exact counts use the panel comparator. Usage differences count requests.
+The 0.02 column excludes errors, changed decisions, spans and thresholds. It checks both probability and score differences.
+
+| Comparison | Exact | Within 0.02 | Decisions changed | Usage differences | Max probability difference | Max score difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Package vs Engine | 170/290 | 274/290 | 0 | 0 | 0.014628 | 0.0228416 |
+
+- Package vs Engine had 9 question errors or missing comparisons, 6 span changes.
+  - 16 outliers or missing rows include `d3-0003/s6`, `d3-0006/intent`, `d3-0007/s7`, `d3-0011/intent`, `d3-0011/s4`, `d3-0017/s6`, `d3-0018/intent`, `d3-0019/s7`, `d3-0019/s9`, `d3-0022/q0`, `d3-0022/intent`, `d3-0024/intent`. The remaining 4 IDs are in the private report.

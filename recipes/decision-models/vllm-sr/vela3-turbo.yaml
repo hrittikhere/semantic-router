@@ -54,3 +54,8 @@ records:
   - nvidia
   hardware:
   - rtx_pro_6000
+- source: src/model-runtime/docs/records/cuda-gb300-vela3-turbo-native.md
+  platforms:
+  - nvidia
+  hardware:
+  - gb300
