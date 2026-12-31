@@ -91,6 +91,18 @@ The 0.02 column excludes errors, changed decisions, spans and thresholds. It che
 - Package vs Engine had 9 question errors or missing comparisons, 7 span changes.
   - 20 outliers or missing rows include `d3-0003/s6`, `d3-0004/s4`, `d3-0004/s5`, `d3-0006/intent`, `d3-0007/s7`, `d3-0011/intent`, `d3-0011/s4`, `d3-0015/s7`, `d3-0018/intent`, `d3-0019/s7`, `d3-0019/s9`, `d3-0020/s6`. The remaining 8 IDs are in the private report.
 
-## Follow-up checks
+## Earlier checks on stored evidence
 
-On 6 span questions the package and runtime inferred different text parts. On `d3-0021/s4` the explicit target and threshold agree. The package returned an organization span for `X200`. The runtime returned no span. Among questions without changed span boundaries, probability deltas exceeded 0.02 on 4, 4 and 4 questions against start 1, start 2 and Engine respectively. The saved responses lack the pre-decoder logits needed to attribute these differences. Recheck with explicit targets, fully expanded criteria and token offsets.
+On 6 span questions the package and runtime inferred different text parts. On `d3-0021/s4` the explicit target and threshold agree. The package returned an organization span for `X200`. The runtime returned no span. Among questions without changed span boundaries, probability deltas exceeded 0.02 on 4, 4 and 4 questions against start 1, start 2 and Engine respectively. The saved responses lack the pre-decoder logits needed to attribute these differences. The follow-up below tests explicit targets, alternative criteria and token offsets.
+
+## GB300 follow-up on 2026-12-31
+
+Both native starts matched 4/4 startup checks. On the targeted panel, the package matched 109/125 and 105/125 against the native starts and 105/125 against Engine. The original counts include invalid literal intent templates and exclude separate corrected questions. At a public threshold of 0.48 the native decoder first merges “The X200” at 0.10, then drops the combined span. Replaying the same logits directly at 0.48 recovers “X200”. Four other NER scores changed between native starts.
+
+A separate instrumented cold start matched 4/4 with the reviewed entries. The adapter pins `vllm-sr/d3-mini` at `566da0ea398e27184472add700499245ed09af35` and inherited the registered kernel settings for `a475367de0d8133a3c1a2a0dc12303d89cfa2ab4`. Recheck after merging changes to that base.
+
+Engine used the installed standalone Router and model runtime on loopback. The native startup checks exercised the source registry.
+
+Upstream CUDA base image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:7ef5415569b6f127d7161f0dddd0ccb02643115ddf2ade2664613a3e98842dac`.
+
+The GB300 recipe verification status remains unchanged.
