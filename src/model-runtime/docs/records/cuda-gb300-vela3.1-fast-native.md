@@ -91,3 +91,7 @@ The 0.02 column excludes errors, changed decisions, spans and thresholds. It che
 
 - Package vs Engine had 12 question errors or missing comparisons, 0 span changes.
   - 12 outliers or missing rows include `g2-0017/router_factcheck`, `g2-0017/router_r_refusal`, `g2-0017/span_halu`, `g2-0029/span_relation`, `g2-0029/span_halu`, `g2-0029/router_scenario`, `g2-0029/router_modality`, `g2-0029/router_domain`, `g2-0035/router_p_cats`, `g2-0035/router_r_refusal`, `g2-0035/router_modality`, `g2-0035/router_r_harm`.
+
+## Follow-up checks
+
+The repository's request comparator reproduced 8/8 on seed 1, 57/60 on seed 2 and 5/5 on the profile for each native start and Engine. The three exceptions were `g2-0017`, `g2-0029` and `g2-0035`, each with an 8,192-token accounting difference. These are the same requests as in the [H200 comparison](cuda-vela3-parity.md). The strict question count remains 311/323.
