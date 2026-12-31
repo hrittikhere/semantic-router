@@ -59,7 +59,7 @@ The native comparator exited with a nonzero status. It also checks for a separat
 
 The CUDA reference used Transformers `5.20.2` with the pinned backbone and decision head. It ran in process. The HTTP panel covers text and inline images. It omits the upstream blank state with no image because the endpoint requires input.
 
-The published image’s PyTorch `2.10.0+cu128` failed the Lanczos resize check, which requires PyTorch 2.12 or later. Both successful native starts used the separate vision environment.
+The v0.5.0 CUDA image’s PyTorch `2.10.0+cu128` failed the Lanczos resize check, which requires PyTorch 2.12 or later. Both successful native starts used the separate vision environment.
 
 ## Recipe Engine
 
@@ -70,9 +70,15 @@ The chart restricted scheduling to one GPU, served on loopback and prefetched th
 
 The deployment did not reach a verified ready GPU endpoint.
 
-The released Engine recognized the `vela3v-encoder/1` package and reported that the image serving path was unimplemented. Startup stopped before the image request could run. The separate native resize check also found that the stock PyTorch version lacks Lanczos support.
+Engine mode in v0.5.0 recognized the `vela3v-encoder/1` package and reported that the image serving path was unimplemented. Startup stopped before the image request could run. The separate native resize check also found that the stock PyTorch version lacks Lanczos support.
 
 Recheck the image endpoint with a release that implements image serving and provides compatible resize support. The isolated native result does not verify this recipe.
 No completed Engine comparison was available.
 
 The Engine attempt did not meet all capture checks. The recipe retains its prior tested hardware list.
+
+## Follow-up checks
+
+Both native starts matched 20/20 against the separate reference. An Engine run must still cover text and inline images.
+
+A separate Linux ARM64 CPU check used the upstream `vllm-sr-cuda` image index `sha256:7ef5415569b6f127d7161f0dddd0ccb02643115ddf2ade2664613a3e98842dac`. The runtime registry contains the pinned revision. The bundled PyTorch `2.10.0+cu128` failed the antialiased Lanczos resize on a small uint8 tensor. The Vela vision implementation was installed, but `require_lanczos()` requires PyTorch 2.12 or later. This check loaded no weights and made no GPU requests.
