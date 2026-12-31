@@ -89,6 +89,18 @@ The 0.02 column excludes errors, changed decisions, spans and thresholds. It che
 - Package vs Engine had 9 question errors or missing comparisons, 6 span changes.
   - 16 outliers or missing rows include `d3-0003/s6`, `d3-0006/intent`, `d3-0007/s7`, `d3-0011/intent`, `d3-0011/s4`, `d3-0017/s6`, `d3-0018/intent`, `d3-0019/s7`, `d3-0019/s9`, `d3-0022/q0`, `d3-0022/intent`, `d3-0024/intent`. The remaining 4 IDs are in the private report.
 
-## Follow-up checks
+## Earlier checks on stored evidence
 
-On 5 span questions the package and runtime inferred different text parts. On `d3-0017/s6` the explicit target and threshold agree. The runtime extended `5,000 mAh` to `5,000 mAh battery`. Separator trimming leaves that difference intact. Among questions without changed span boundaries, probability deltas exceeded 0.02 on 0, 0 and 0 questions against start 1, start 2 and Engine respectively. The saved responses lack the pre-decoder logits needed to attribute these differences. Recheck with explicit targets, fully expanded criteria and token offsets.
+On 5 span questions the package and runtime inferred different text parts. On `d3-0017/s6` the explicit target and threshold agree. The runtime extended `5,000 mAh` to `5,000 mAh battery`. Separator trimming leaves that difference intact. Among questions without changed span boundaries, probability deltas exceeded 0.02 on 0, 0 and 0 questions against start 1, start 2 and Engine respectively. The saved responses lack the pre-decoder logits needed to attribute these differences. The follow-up below tests explicit targets, alternative criteria and token offsets.
+
+## GB300 follow-up on 2026-12-31
+
+Both native starts matched 4/4 startup checks. On the targeted panel, the package matched 83/98 against each native start and Engine. The original counts include invalid literal intent templates and exclude separate corrected questions. The native decoder includes “battery” in “5,000 mAh battery” after decoding at 0.20 and filtering at 0.44. The same logits decoded at 0.44 return the package boundary. Against each native start, the Engine differences exceed 0.02 on two of 89 valid questions.
+
+A separate instrumented cold start matched 4/4 with the reviewed entries. The adapter pins `vllm-sr/d3-turbo` at `da17b5d0c860f7e5be6e2afebe67228b4bd24d0c` and inherited the registered kernel settings for `689b3af198baaf6f11110be38a9daa7188dfd8ad`. Recheck after merging changes to that base.
+
+Engine used the installed standalone Router and model runtime on loopback. The native startup checks exercised the source registry.
+
+Upstream CUDA base image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:7ef5415569b6f127d7161f0dddd0ccb02643115ddf2ade2664613a3e98842dac`.
+
+The GB300 recipe verification status remains unchanged.
