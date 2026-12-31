@@ -116,6 +116,16 @@ Repeated Engine responses differed on 7 of 19 requests. The affected requests we
 
 The Engine attempt did not meet all capture checks. The recipe retains its prior tested hardware list.
 
-## Follow-up checks
+## Earlier checks on stored evidence
 
 Replaying the saved calls reproduced 65/68 against the original package on each native start and Engine. Excluding the marker request, the lowest match count across the four shot pairings and three comparisons was 64/65. In a separate package run, treating marker spellings in user text as literal text matched all three marker questions against both native starts and Engine in every shot pairing. The original panel counts exclude this diagnostic. The separate request is usable for diagnosis despite the repeatability failure. Original repetitions differed on 8/19 package requests, 9/19 and 6/19 native requests, and 7/19 Engine requests. The second start's long-text domain probability varied by 0.024695 across repetitions.
+
+## GB300 follow-up on 2026-12-31
+
+Using the second response to each request, the package matched 65/68 and 65/68 against the native starts and 64/68 against Engine. The primary run recorded fresh kernel settings. With the reviewed registry entries, the first cold start matched 5/5. The second stopped before readiness when a repeated reasoning answer moved by 0.000504. Startup requires exact repeats before the numerical tolerance applies. Reproduce and address the instability before enabling these settings.
+
+Engine used the installed standalone Router and model runtime on loopback. The native startup checks exercised the source registry.
+
+Upstream CUDA base image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:7ef5415569b6f127d7161f0dddd0ccb02643115ddf2ade2664613a3e98842dac`.
+
+The GB300 recipe verification status remains unchanged.
