@@ -115,3 +115,7 @@ The runtime checks probabilities and Noul at 0.02. Score and decision changes ar
 Repeated Engine responses differed on 7 of 19 requests. The affected requests were `json`, `marker-text`, `long-text`, `questions-12`, `multiple-images`, `video`, `two-videos`. The deployment reached readiness, but these differences invalidate the repeatability check. The scores above are diagnostic.
 
 The Engine attempt did not meet all capture checks. The recipe retains its prior tested hardware list.
+
+## Follow-up checks
+
+Replaying the saved calls reproduced 65/68 against the original package on each native start and Engine. Excluding the marker request, the lowest match count across the four shot pairings and three comparisons was 64/65. In a separate package run, treating marker spellings in user text as literal text matched all three marker questions against both native starts and Engine in every shot pairing. The original panel counts exclude this diagnostic. The separate request is usable for diagnosis despite the repeatability failure. Original repetitions differed on 8/19 package requests, 9/19 and 6/19 native requests, and 7/19 Engine requests. The second start's long-text domain probability varied by 0.024695 across repetitions.
