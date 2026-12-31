@@ -110,6 +110,16 @@ The runtime checks probabilities and Noul at 0.02. Score and decision changes ar
 - Package vs Engine had 0/19 requests exact, 68/68 questions checked, max Noul difference 0.0501197, max confidence difference 0.565035, usage changes on marker-text.
   - 4 outliers or missing rows include `marker-text/domain`, `marker-text/reasoning`, `marker-text/difficulty`, `long-text/domain`.
 
-## Follow-up checks
+## Earlier checks on stored evidence
 
-Replaying the saved calls reproduced 64/68 against the original package on each native start and Engine. Excluding the marker request, the lowest match count across the four shot pairings and three comparisons was 64/65. In a separate package run, treating marker spellings in user text as literal text matched all three marker questions against both native starts and Engine in every shot pairing. The original panel counts exclude this diagnostic. The long-text domain probability delta of 0.023853 persists independently of the marker input.
+Replaying the saved calls reproduced 64/68 against the original package on each native start and Engine. Excluding the marker request, the lowest match count across the four shot pairings and three comparisons was 64/65. In a separate package run, treating marker spellings in user text as literal text matched all three marker questions against both native starts and Engine in every shot pairing. The original panel counts exclude this diagnostic. The long-text domain probability delta of 0.023853 in the earlier run was independent of the marker input.
+
+## GB300 follow-up on 2026-12-31
+
+Using the second response to each request, the package matched 64/68 against each native start and Engine. The primary run recorded fresh kernel settings. The two cold starts with the reviewed entries each matched 5/5 startup checks and agreed exactly on 68/68 answers. A separate tokenization change recovered the three marker questions. The long-text reasoning Noul gap is 0.026191 even though the observed input-token vectors match. Against native, the first Engine response differed on three long-text answers within tolerance. The second matched all 68 exactly.
+
+Engine used the installed standalone Router and model runtime on loopback. The native startup checks exercised the source registry.
+
+Upstream CUDA base image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:7ef5415569b6f127d7161f0dddd0ccb02643115ddf2ade2664613a3e98842dac`.
+
+The GB300 recipe verification status remains unchanged.
