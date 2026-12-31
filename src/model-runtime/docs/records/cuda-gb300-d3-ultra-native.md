@@ -109,3 +109,7 @@ The runtime checks probabilities and Noul at 0.02. Score and decision changes ar
 
 - Package vs Engine had 0/19 requests exact, 68/68 questions checked, max Noul difference 0.0501197, max confidence difference 0.565035, usage changes on marker-text.
   - 4 outliers or missing rows include `marker-text/domain`, `marker-text/reasoning`, `marker-text/difficulty`, `long-text/domain`.
+
+## Follow-up checks
+
+Replaying the saved calls reproduced 64/68 against the original package on each native start and Engine. Excluding the marker request, the lowest match count across the four shot pairings and three comparisons was 64/65. In a separate package run, treating marker spellings in user text as literal text matched all three marker questions against both native starts and Engine in every shot pairing. The original panel counts exclude this diagnostic. The long-text domain probability delta of 0.023853 persists independently of the marker input.
