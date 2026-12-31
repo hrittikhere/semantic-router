@@ -86,8 +86,18 @@ No completed Engine comparison was available.
 
 The Engine attempt did not meet all capture checks. The recipe retains its prior tested hardware list.
 
-## Follow-up checks
+## Earlier checks on stored evidence
 
-The native comparison matched 32/32 at 0.02 and 27/32 under the measured batching tolerance. Eight text requests differed in usage. A new run should measure the packed span tolerance and compare usage under the proposed NVIDIA limits.
+The native comparison matched 32/32 at 0.02 and 27/32 under the measured batching tolerance. Eight text requests differed in usage. The follow-up below compares runtime batches and single requests at the proposed NVIDIA limits. The package span readout still runs per request.
 
 A separate Linux ARM64 CPU check used the upstream `vllm-sr-cuda` image index `sha256:7ef5415569b6f127d7161f0dddd0ccb02643115ddf2ade2664613a3e98842dac`. The runtime registry contains the pinned revision. The bundled PyTorch `2.10.0+cu128` failed the antialiased Lanczos resize on a small uint8 tensor. The MOBIUS plugin was registered, but its `lanczos_available()` returned false. Text serving remains untested on this image. This check loaded no weights and made no GPU requests.
+
+## GB300 follow-up on 2026-12-31
+
+The proposed NVIDIA settings of 16,384 batched tokens and 1,024 sequences were active for text and inline-image smoke requests. This did not measure throughput at those limits. Native starts matched 3/3 twice. The native and Engine answers agreed within each batch mode. All 32 decisions and span boundaries agreed with the package. The package batches Choice and Noul forward passes but computes span readouts per request. At the measured package tolerance of 0.000185907, 27/32 singleton and 26/32 packed questions passed. All 32 meet 0.02. Eight requests also differ in input usage. Keep the NVIDIA configuration unverified.
+
+The published ARM64 CUDA build lacks the required Lanczos support. The test used the pinned base plus the verified custom PyTorch 2.14.1+cu130 layer from manifest `sha256:c3939d7e6e0863621a458475d6af6eef75bec3cae57356ec222243b294f7b89b`. The installed Router ran on loopback. Its managed model card checked zero startup answers. Native startup checks are separate. A stock CLI or Helm rollout remains unverified.
+
+Upstream CUDA base image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:7ef5415569b6f127d7161f0dddd0ccb02643115ddf2ade2664613a3e98842dac`.
+
+The GB300 recipe verification status remains unchanged.
