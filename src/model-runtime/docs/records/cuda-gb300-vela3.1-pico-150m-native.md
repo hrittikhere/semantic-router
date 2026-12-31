@@ -94,6 +94,14 @@ The 0.02 column excludes errors, changed decisions, spans and thresholds. It che
 - Package vs Engine had 28 question errors or missing comparisons, 5 span changes, planner used one pass for 30 requests and per-question execution for 51.
   - 33 outliers or missing rows include `p2-0005/level`, `p2-0006/router_domain`, `p2-0006/router_r_harm`, `p2-0006/router_feedback`, `p2-0006/span_halu`, `p2-0006/router_modality`, `p2-0013/level`, `p2-0014/router_r_refusal`, `p2-0015/span_evidence`, `p2-0021/tags`, `p2-0022/router_r_harm`, `p2-0022/router_factcheck`. The remaining 21 IDs are in the private report.
 
-## Follow-up checks
+## Earlier checks on stored evidence
 
-The repository comparator gave 57/64, 10/12, 5/5 on generated, long and profile requests respectively for each native start and Engine. All 5 observed span differences reduce to separator boundaries. Four generated requests need separate package calls under the comparator's `apart()` rule. Nine questions lack those independent answers. The counts above use the original calls without imputing results. Planner mode came from the saved plan.
+The repository comparator gave 57/64, 10/12, 5/5 on generated, long and profile requests respectively for each native start and Engine. All 5 observed span differences reduce to separator boundaries. Four generated requests originally required separate package calls under the comparator's `apart()` rule. Nine questions initially lacked those independent answers. The counts above use the original calls without imputing results. Planner mode came from the saved plan.
+
+## GB300 follow-up on 2026-12-31
+
+Four fresh package-only calls supplied nine missing answers. All nine probability maps matched the two archived native starts and archived v0.5.0 Engine. On `p2-0022/router_p_cats` the official rule applies the runtime threshold of 0.78 to package probabilities. The raw package selects two labels at 0.50 and the runtime selects one. Other Set questions retain their own thresholds. Generated results changed from 57/64 to 61/64. Long and profile results were 10/12 and 5/5, and 5 separator-boundary differences remain. No fresh native or Engine deployment was tested.
+
+Upstream CUDA base image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:7ef5415569b6f127d7161f0dddd0ccb02643115ddf2ade2664613a3e98842dac`.
+
+The GB300 recipe verification status remains unchanged.
