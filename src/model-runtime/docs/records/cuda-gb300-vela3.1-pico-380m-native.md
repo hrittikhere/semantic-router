@@ -93,3 +93,7 @@ The 0.02 column excludes errors, changed decisions, spans and thresholds. It che
 
 - Package vs Engine had 28 question errors or missing comparisons, 6 span changes, planner used one pass for 30 requests and per-question execution for 51.
   - 34 outliers or missing rows include `p2-0005/level`, `p2-0006/router_domain`, `p2-0006/router_r_harm`, `p2-0006/router_feedback`, `p2-0006/span_halu`, `p2-0006/router_modality`, `p2-0013/level`, `p2-0014/router_r_refusal`, `p2-0021/tags`, `p2-0022/router_r_harm`, `p2-0022/router_factcheck`, `p2-0022/router_p_cats`. The remaining 22 IDs are in the private report.
+
+## Follow-up checks
+
+The repository comparator gave 60/64, 7/12, 5/5 on generated, long and profile requests respectively for each native start and Engine. All 6 observed span differences reduce to separator boundaries. Four generated requests need separate package calls under the comparator's `apart()` rule. Nine questions lack those independent answers. The counts above use the original calls without imputing results. Planner mode came from the saved plan.
