@@ -89,3 +89,7 @@ The 0.02 column excludes errors, changed decisions, spans and thresholds. It che
 
 - Package vs Engine had 8 question errors or missing comparisons, 6 span changes.
   - 19 outliers or missing rows include `d3-0001/intent`, `d3-0002/intent`, `d3-0004/intent`, `d3-0006/intent`, `d3-0006/s7`, `d3-0007/s6`, `d3-0008/intent`, `d3-0011/factcheck`, `d3-0015/intent`, `d3-0015/s8`, `d3-0018/scenario`, `d3-0023/factcheck`. The remaining 7 IDs are in the private report.
+
+## Follow-up checks
+
+On 5 span questions the package and runtime inferred different text parts. On `d3-0006/s7` the explicit target and threshold agree. The package includes one leading space that the runtime trims. Among questions without changed span boundaries, probability deltas exceeded 0.02 on 7, 6 and 4 questions against start 1, start 2 and Engine respectively. The saved responses lack the pre-decoder logits needed to attribute these differences. Recheck with explicit targets, fully expanded criteria and token offsets.
