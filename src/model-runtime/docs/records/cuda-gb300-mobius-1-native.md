@@ -66,7 +66,7 @@ The native comparator exited with a nonzero status. It also checks for a separat
 
 ## Diagnostic details
 
-The published image failed the Lanczos resize check. Both native starts used an isolated environment with image support. The Engine results below cover the published image separately.
+The v0.5.0 CUDA image failed the Lanczos resize check. Both native starts used an isolated environment with image support. The Engine results below cover the v0.5.0 CUDA image separately.
 
 The panel includes eight text requests and four synthetic color cards. The pinned package provided the individual reference answers. Its packed forward pass covered Choice and Noul, with spans read per request. PDF and video are outside this panel.
 
@@ -79,9 +79,15 @@ The chart restricted scheduling to one GPU, served on loopback and prefetched th
 
 The deployment did not reach a verified ready GPU endpoint.
 
-The released image contained `vllm-srun 0.2.0`. The runtime reported no installed family for `vllm-sr/mobius-1`. Its installed packages lacked the MOBIUS implementation and family registration. The pinned files passed the cache digest check before this failure.
+The v0.5.0 CUDA image contained `vllm-srun 0.2.0`. The runtime reported no installed family for `vllm-sr/mobius-1`. Its installed packages lacked the MOBIUS implementation and family registration. The pinned files passed the cache digest check before this failure.
 
 The proposed NVIDIA settings ran with the checked-out runtime in the separate environment. Test a release containing the MOBIUS family and the required image support before marking this recipe verified.
 No completed Engine comparison was available.
 
 The Engine attempt did not meet all capture checks. The recipe retains its prior tested hardware list.
+
+## Follow-up checks
+
+The native comparison matched 32/32 at 0.02 and 27/32 under the measured batching tolerance. Eight text requests differed in usage. A new run should measure the packed span tolerance and compare usage under the proposed NVIDIA limits.
+
+A separate Linux ARM64 CPU check used the upstream `vllm-sr-cuda` image index `sha256:7ef5415569b6f127d7161f0dddd0ccb02643115ddf2ade2664613a3e98842dac`. The runtime registry contains the pinned revision. The bundled PyTorch `2.10.0+cu128` failed the antialiased Lanczos resize on a small uint8 tensor. The MOBIUS plugin was registered, but its `lanczos_available()` returned false. Text serving remains untested on this image. This check loaded no weights and made no GPU requests.
