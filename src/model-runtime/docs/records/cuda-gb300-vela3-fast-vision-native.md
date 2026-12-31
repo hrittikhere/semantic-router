@@ -77,8 +77,18 @@ No completed Engine comparison was available.
 
 The Engine attempt did not meet all capture checks. The recipe retains its prior tested hardware list.
 
-## Follow-up checks
+## Earlier checks on stored evidence
 
-Both native starts matched 20/20 against the separate reference. An Engine run must still cover text and inline images.
+Both native starts matched 20/20 against the separate reference. At that point Engine had yet to serve text or inline images.
 
 A separate Linux ARM64 CPU check used the upstream `vllm-sr-cuda` image index `sha256:7ef5415569b6f127d7161f0dddd0ccb02643115ddf2ade2664613a3e98842dac`. The runtime registry contains the pinned revision. The bundled PyTorch `2.10.0+cu128` failed the antialiased Lanczos resize on a small uint8 tensor. The Vela vision implementation was installed, but `require_lanczos()` requires PyTorch 2.12 or later. This check loaded no weights and made no GPU requests.
+
+## GB300 follow-up on 2026-12-31
+
+Two native starts matched 4/4 readiness checks each. All 14 requests and 20 questions matched the package under the family comparator on both starts and Engine. Probabilities, decisions and token usage matched. The runtime includes confidence on 12 Choice answers for which the reference omits it. Text and inline-image smoke requests both succeeded.
+
+The published ARM64 CUDA build lacks the required Lanczos support. The test used the pinned base plus the verified custom PyTorch 2.14.1+cu130 layer from manifest `sha256:c3939d7e6e0863621a458475d6af6eef75bec3cae57356ec222243b294f7b89b`. The installed Router ran on loopback. Its managed model card checked zero startup answers. Native startup checks are separate. A stock CLI or Helm rollout remains unverified.
+
+Upstream CUDA base image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:7ef5415569b6f127d7161f0dddd0ccb02643115ddf2ade2664613a3e98842dac`.
+
+The GB300 recipe verification status remains unchanged.
