@@ -90,6 +90,18 @@ The 0.02 column excludes errors, changed decisions, spans and thresholds. It che
 - Package vs Engine had 8 question errors or missing comparisons, 6 span changes.
   - 19 outliers or missing rows include `d3-0001/intent`, `d3-0002/intent`, `d3-0004/intent`, `d3-0006/intent`, `d3-0006/s7`, `d3-0007/s6`, `d3-0008/intent`, `d3-0011/factcheck`, `d3-0015/intent`, `d3-0015/s8`, `d3-0018/scenario`, `d3-0023/factcheck`. The remaining 7 IDs are in the private report.
 
-## Follow-up checks
+## Earlier checks on stored evidence
 
-On 5 span questions the package and runtime inferred different text parts. On `d3-0006/s7` the explicit target and threshold agree. The package includes one leading space that the runtime trims. Among questions without changed span boundaries, probability deltas exceeded 0.02 on 7, 6 and 4 questions against start 1, start 2 and Engine respectively. The saved responses lack the pre-decoder logits needed to attribute these differences. Recheck with explicit targets, fully expanded criteria and token offsets.
+On 5 span questions the package and runtime inferred different text parts. On `d3-0006/s7` the explicit target and threshold agree. The package includes one leading space that the runtime trims. Among questions without changed span boundaries, probability deltas exceeded 0.02 on 7, 6 and 4 questions against start 1, start 2 and Engine respectively. The saved responses lack the pre-decoder logits needed to attribute these differences. The follow-up below tests explicit targets, alternative criteria and token offsets.
+
+## GB300 follow-up on 2026-12-31
+
+Both native starts matched 4/4 startup checks. On the targeted panel, the package matched 126/151 against each native start and Engine. The original counts include invalid literal intent templates and exclude separate corrected questions. Align the span target and replace the unexpanded intent template. One extra PERSON span and two probability outliers remain on the separate diagnostic inputs.
+
+A separate instrumented cold start matched 4/4 with the reviewed entries. The adapter pins `vllm-sr/d3-lite` at `9c10703193afc7c7d28c88201c0364bfbbf58320` and inherited the registered kernel settings for `a8d25a91ef75552803f7009d25b7bd435991abd9`. Recheck after merging changes to that base.
+
+Engine used the installed standalone Router and model runtime on loopback. The native startup checks exercised the source registry.
+
+Upstream CUDA base image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:7ef5415569b6f127d7161f0dddd0ccb02643115ddf2ade2664613a3e98842dac`.
+
+The GB300 recipe verification status remains unchanged.
