@@ -90,6 +90,18 @@ The 0.02 column excludes errors, changed decisions, spans and thresholds. It che
 - Package vs Engine had 9 question errors or missing comparisons, 6 span changes.
   - 15 outliers or missing rows include `d3-0003/s6`, `d3-0006/intent`, `d3-0007/s6`, `d3-0007/s7`, `d3-0011/intent`, `d3-0011/s4`, `d3-0018/intent`, `d3-0019/s7`, `d3-0019/s9`, `d3-0022/intent`, `d3-0024/intent`, `d3-0029/intent`. The remaining 3 IDs are in the private report.
 
-## Follow-up checks
+## Earlier checks on stored evidence
 
-On 5 span questions the package and runtime inferred different text parts. On `d3-0007/s6` the explicit target and threshold agree. The package returned a comma and the runtime returned `5,000`. Edge trimming cannot account for the added digits. Among questions without changed span boundaries, probability deltas exceeded 0.02 on 2, 2 and 0 questions against start 1, start 2 and Engine respectively. The saved responses lack the pre-decoder logits needed to attribute these differences. Recheck with explicit targets, fully expanded criteria and token offsets.
+On 5 span questions the package and runtime inferred different text parts. On `d3-0007/s6` the explicit target and threshold agree. The package returned a comma and the runtime returned `5,000`. Edge trimming cannot account for the added digits. Among questions without changed span boundaries, probability deltas exceeded 0.02 on 2, 2 and 0 questions against start 1, start 2 and Engine respectively. The saved responses lack the pre-decoder logits needed to attribute these differences. The follow-up below tests explicit targets, alternative criteria and token offsets.
+
+## GB300 follow-up on 2026-12-31
+
+Both native starts matched 4/4 startup checks. On the targeted panel, the package matched 88/107 and 89/107 against the native starts and 88/107 against Engine. The original counts include invalid literal intent templates and exclude separate corrected questions. The score of “000” crosses the 0.60 threshold. The package returns a comma, the native path returns “000” and Engine returns “5,000”. An ordinal Score difference of 0.041264 also persists.
+
+A separate instrumented cold start matched 4/4 with the reviewed entries. The adapter pins `vllm-sr/d3-flash` at `8b35c853b90e777595ec36bacae820fe08ea077a` and inherited the registered kernel settings for `521525effa79469d899a570726547dd7f00da3af`. Recheck after merging changes to that base.
+
+Engine used the installed standalone Router and model runtime on loopback. The native startup checks exercised the source registry.
+
+Upstream CUDA base image `ghcr.io/vllm-project/semantic-router/vllm-sr-cuda@sha256:7ef5415569b6f127d7161f0dddd0ccb02643115ddf2ade2664613a3e98842dac`.
+
+The GB300 recipe verification status remains unchanged.
